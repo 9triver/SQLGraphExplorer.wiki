@@ -72,8 +72,8 @@ WHERE
 
 # 3. 目前的结果：
 
-- [EAST51_YGB.html](./images/EAST51_YGB.html)
-- [EAST51_YGB_GL.html](./images/EAST51_YGB_GL.html)
-- [PE5_YGB.html](./images/PE5_YGB.html)
-- [PEAST5_YGB.html](./images/PEAST5_YGB.html)
-- [PROC_GET_BL_YGB.html](./images/PROC_GET_BL_YGB.html)
+- [EAST51_YGB.png](./images/EAST51_YGB.png)
+- [EAST51_YGB_GL.png](./images/EAST51_YGB_GL.png)
+- [PE5_YGB.png](./images/PE5_YGB.png)
+- [PEAST5_YGB.png](./images/PEAST5_YGB.png)
+- [PROC_GET_BL_YGB.png](./images/PROC_GET_BL_YGB.png)
