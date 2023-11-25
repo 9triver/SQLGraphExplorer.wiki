@@ -5,12 +5,12 @@
 全集 U 中的元素名为属性, U 的每个属性 A 和一个域 $dom_A$ 相关联,也和一个变量集合 $var_A$ 相关联.
 
 $$
-dom_A=\{v_A,v'_A,v^1_A...\}\\
-var_A=\{x_A,x'_A,x^1_A,...\}\\
-\sum_A = dom_A\cup var_A\\
-dom=\bigcup_{A\in U}dom_A\\
-var=\bigcup_{A\in U}var_A\\
-\sum=dom\cup var
+dom_A=\{v_A,v'_A,v^1_A...\} \\
+var_A=\{x_A,x'_A,x^1_A,...\} \\
+\sum_A = dom_A\cup var_A \\
+dom=\bigcup_{A\in U}dom_A \\
+var=\bigcup_{A\in U}var_A \\
+\sum=dom \cup var
 $$
 
 ## 定义 2
