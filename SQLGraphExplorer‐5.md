@@ -33,9 +33,9 @@ $$
 在模式 X 之上的元组 t 是一个从 X 到 $\bigcup_{A\in X}\sum_A$ 的应用,形式化表示如下:
 
 $$
-\forall A\in X,t(A)\in\sum_A\\
-t(A) \leftrightarrow t.A\\
-X \leftrightarrow sch(t)\\
+\forall A\in X,t(A)\in\sum_A   \\   
+t(A) \leftrightarrow t.A   \\   
+X \leftrightarrow sch(t)   \\   
 \epsilon : 空元组
 $$
 
