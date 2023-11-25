@@ -9,7 +9,7 @@ dom_A=\{v_A,v'_A,v^1_A...\}
 $$
 
 $$
-var*A=\{x_A,x'\_A,x^1_A,...\}
+var_A=\{x_A,x'\_A,x^1_A,...\}
 $$
 
 $$
@@ -17,7 +17,7 @@ $$
 $$
 
 $$
-dom=\bigcup*{A\in U}dom*A
+dom=\bigcup*{A\in U}dom_A
 $$
 
 $$
