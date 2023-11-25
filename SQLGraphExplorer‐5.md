@@ -131,17 +131,19 @@ SELECT A,C FORM R1 JOIN R2 WHERE B=b
 ```
 
 > $E=\Pi_{AC}(\sigma_{B=b}(R1\Join R2))$, 假设执行的结果是$\mathcal{P}=\{[(ac),\top]\}$ ，推导过程如下
-> $$
-> \widetilde{E}(\mathcal{P})\\
-> =\widetilde{E'}(Ext(\mathcal{P},sch(E'))) & E'=\sigma_{B=b}(R1\Join R2)\\
-> =\widetilde{E'}(Ext([(ac),\top],ABC)) & \mathcal{P}=\{[(ac),\top]\},sch(E')=ABC\\
-> =\widetilde{E'}([(ax_Bc),\top])\\
-> =\widetilde{E''}[(ax_Bc),\top \wedge x_B=b] & E''=R1\Join R2\\
-> =\widetilde{R1}(Proj(\mathcal{P'},sch(R1)))\odot\widetilde{R2}(Proj(\mathcal{P'},sch(R2))) & \mathcal{P'}=[(ax_Bc),x_B=b] \\
-> =\widetilde{R1}(Proj(\mathcal{P'},AB))\odot\widetilde{R2}(Proj(\mathcal{P'},BC)) & sch(R1)=AB,sch(R2)=BC\\
-> =\widetilde{R1}([(ax_B), x_B=b])\odot\widetilde{R2}([(x_Bc),x_B=b])\\
-> =[(ax_B,x_Bc),x_B=b]
-> $$
+
+
+$$
+\widetilde{E}(\mathcal{P})\\
+=\widetilde{E'}(Ext(\mathcal{P},sch(E'))) & E'=\sigma_{B=b}(R1\Join R2)\\
+=\widetilde{E'}(Ext([(ac),\top],ABC)) & \mathcal{P}=\{[(ac),\top]\},sch(E')=ABC\\
+=\widetilde{E'}([(ax_Bc),\top])\\
+=\widetilde{E''}[(ax_Bc),\top \wedge x_B=b] & E''=R1\Join R2\\
+=\widetilde{R1}(Proj(\mathcal{P'},sch(R1)))\odot\widetilde{R2}(Proj(\mathcal{P'},sch(R2))) & \mathcal{P'}=[(ax_Bc),x_B=b] \\
+=\widetilde{R1}(Proj(\mathcal{P'},AB))\odot\widetilde{R2}(Proj(\mathcal{P'},BC)) & sch(R1)=AB,sch(R2)=BC\\
+=\widetilde{R1}([(ax_B), x_B=b])\odot\widetilde{R2}([(x_Bc),x_B=b])\\
+=[(ax_B,x_Bc),x_B=b]
+$$
 
 ```plsql
 -- 假设目标表为R3,sch(R3)=AC,输入tuple(行)为ac
