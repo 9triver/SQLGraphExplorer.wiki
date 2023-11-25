@@ -17,11 +17,11 @@ $$
 $$
 
 $$
-dom=\bigcup*{A\in U}dom_A
+dom=\bigcup_{A\in U}dom_A
 $$
 
 $$
-var=\bigcup*{A\in U}var_A
+var=\bigcup_{A\in U}var_A
 $$
 
 $$
