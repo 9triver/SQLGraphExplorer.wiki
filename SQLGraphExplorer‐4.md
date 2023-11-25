@@ -9,6 +9,8 @@
 
 # 1. 目前的整体框架
 
+snt
+
 <img src="images/structure.png" alt="structure" style="zoom: 67%;" />
 
 
@@ -95,11 +97,13 @@ certainAttribute = switch (node.nodeType){
 - from muti-tables
 - order by
 - group by
+- with … as
 
 ## 3.3 列
 
 - select \*
 - select table.\*
+- numric_function
 
 ## 3.4 行
 
@@ -110,7 +114,8 @@ certainAttribute = switch (node.nodeType){
 # 4. ER Diagram in Sql
 
 > Peter Pin-Shan Chen于1975年发表《The Entity-Relationship Model-Toward a Unified View of Data》，介绍了实体-关系模型（Entity-Relationship Model）在数据领域的应用。文章首先讨论了信息检索请求基于实体-关系模型的情况，然后详细介绍了实体和关系的组织方式以及与之相关的信息结构。接着，文章对当前的三种主要数据模型进行了比较，分析了它们各自的优点和不足，并提出了实体-关系模型作为三种模型的综合的解决方案。最后，文章介绍了使用实体-关系模型进行数据库设计的方法和步骤。
->
+
+![Software to create database diagram - SSMS](images/saved-er-diagram.png)
 
 ## 4.1 相关产品
 
@@ -239,4 +244,3 @@ public String visitQuery_block(PlSqlParser.Query_blockContext ctx) {
 - 上次澄清了一个问题，就是行级别的关系无需动态溯源，即无需根据当前表中数据来精确判断某行数据究竟来自于哪里。
 - 举例来说：假设目标表有若干行数据，我们想要找到某行的某列数据来自于哪里，这个依赖于表关系和列关系，现在表关系和列关系已经展示在图上面了，完全可以根据人工去查询。如果想要自动生成行数据来自于哪里，则不可避免需要sql执行引擎。
 - 我的观点：sql文件上面只有表级别和列级别的关系，我尝试去解析行级别的关系的话，就不可避免需要依赖于底层数据库中的数据。换言之，我需要维护行数据。
-
