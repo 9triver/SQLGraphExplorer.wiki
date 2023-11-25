@@ -26,7 +26,7 @@ $$
 
 ## 定义 3
 
-- 一个定义在全集 U 上的数据库 $D$ 是一系列关系符号的集合 — $\{R_1,R_2,...,R_n\}$ .每个$R_i$ 和一个关系模式 $\R_i$ 相关联.
+- 一个定义在全集 U 上的数据库 $D$ 是一系列关系符号的集合 — $\{R_1,R_2,...,R_n\}$ .每个$R_i$ 和一个关系模式 $\mathcal{R}_i$ 相关联.
 - $D$ 的一个实例就是一系列关系实例的集合 — $\{r_1,r_2,...,r_n\}$ ,其中每个 $r_i$ 都是 $R_i$ 的一个实例.
 - 一个关系表达式 $E$ 可以根据一系列关系符号( $R_1,R_2,...,R_n$ )来定义 : $E(R_1,...,R_n)$ .该关系表达式的结果则可根据一系列关系实例($r_1,r_2,...,r_n$)来定义 : $\varepsilon(r_1,r_2,...,r_n)$
 
@@ -38,17 +38,14 @@ $$
 ## 定义 5
 
 - 一个基本限制是一个布尔表达式:
-
 - $$
   c = \top(true)/-(false)/x\theta y\\
   \theta \in \{<,\le,>,\ge,=\}\\
   x,y \in \sum
   $$
-
 - 一个限制是一个复杂布尔表达式 :
-
 - $$
-    C=c_1\wedge c_2\wedge ...\wedge c_n\\
+  C=c_1\wedge c_2\wedge ...\wedge c_n\\
     c_i是一个基本限制
   $$
 
@@ -147,15 +144,17 @@ SELECT A,C FORM R1 JOIN R2 WHERE B=b
 > $E=\Pi_{AC}(\sigma_{B=b}(R1\bowtie R2))$, 假设执行的结果是$\mathcal{P}=\{[(ac),\top]\}$ ，推导过程如下
 
 $$
-\widetilde{E}(\mathcal{P})\\
-=\widetilde{E'}(Ext(\mathcal{P},sch(E'))) & E'=\sigma_{B=b}(R1\bowtie R2)\\
-=\widetilde{E'}(Ext([(ac),\top],ABC)) & \mathcal{P}=\{[(ac),\top]\},sch(E')=ABC\\
-=\widetilde{E'}([(ax_Bc),\top])\\
-=\widetilde{E''}[(ax_Bc),\top \wedge x_B=b] & E''=R1\bowtie R2\\
-=\widetilde{R1}(Proj(\mathcal{P'},sch(R1)))\odot\widetilde{R2}(Proj(\mathcal{P'},sch(R2))) & \mathcal{P'}=[(ax_Bc),x_B=b] \\
-=\widetilde{R1}(Proj(\mathcal{P'},AB))\odot\widetilde{R2}(Proj(\mathcal{P'},BC)) & sch(R1)=AB,sch(R2)=BC\\
-=\widetilde{R1}([(ax_B), x_B=b])\odot\widetilde{R2}([(x_Bc),x_B=b])\\
-=[(ax_B,x_Bc),x_B=b]
+\begin{align}
+& \widetilde{E}(\mathcal{P})\\
+& =\widetilde{E'}(Ext(\mathcal{P},sch(E'))) & E'=\sigma_{B=b}(R1\bowtie R2)\\
+& =\widetilde{E'}(Ext([(ac),\top],ABC)) & \mathcal{P}=\{[(ac),\top]\},sch(E')=ABC\\
+& =\widetilde{E'}([(ax_Bc),\top])\\
+& =\widetilde{E''}[(ax_Bc),\top \wedge x_B=b] & E''=R1\bowtie R2\\
+& =\widetilde{R1}(Proj(\mathcal{P'},sch(R1)))\odot\widetilde{R2}(Proj(\mathcal{P'},sch(R2))) & \mathcal{P'}=[(ax_Bc),x_B=b] \\
+& =\widetilde{R1}(Proj(\mathcal{P'},AB))\odot\widetilde{R2}(Proj(\mathcal{P'},BC)) & sch(R1)=AB,sch(R2)=BC\\
+& =\widetilde{R1}([(ax_B), x_B=b])\odot\widetilde{R2}([(x_Bc),x_B=b])\\
+& =[(ax_B,x_Bc),x_B=b]
+\end{align}
 $$
 
 ```plsql
