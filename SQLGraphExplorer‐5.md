@@ -1,4 +1,37 @@
-# [Translating View Updates Using Inversion of Relational Algebra](https://www.researchgate.net/publication/2322329_Translating_View_Updates_Using_Inversion_of_Relational_Algebra)
+# 问题
+
+## 问题的形式化表示
+
+1. **输入**：
+    - 目标表中的<u>某行(tuple)</u>（不妨称之为**t**）
+    - 表示<u>关系表达式(Relational Expression)</u>的sql语句（不妨称之为**E**）
+2. **输出**：
+    - 可以找到**t**的逆像的“逆关系表达式”（不妨称之为**InvE(t,E)**）
+    - “逆关系表达式”( **InvE(t,E)** )的“执行结果”是：t的逆像集**Inv(t,E)**=$\{t_1,t_2,...,t_n\}$
+
+## 最基本的数学知识(~~特别简单，用来解释上面~~)
+
+### 逆像(not goal[x])
+
+![](images/inverse-image-definition.png)
+
+<img src="images/Picture-of-%20f.jpg" style="zoom:80%;" />
+
+![image-20231125195914676](images/example1-34.png)
+
+### 逆函数(goal[√])
+
+![](images/inverse-function.jpg)
+
+<img src="images/Picture-of-g.png" style="zoom:80%;" />
+
+
+
+
+
+# 论文
+
+**链接**：[Translating View Updates Using Inversion of Relational Algebra](https://www.researchgate.net/publication/2322329_Translating_View_Updates_Using_Inversion_of_Relational_Algebra)
 
 ## 定义 1
 
@@ -9,7 +42,7 @@ dom_A=\{v_A,v'_A,v^1_A...\}
 $$
 
 $$
-var_A=\{x_A,x'\_A,x^1_A,...\}
+var_A=\{x_A,x'_A,x^1_A,...\}
 $$
 
 $$
@@ -177,3 +210,10 @@ $$
 SELECT A FROM R1 WHERE R1.A=a AND R1.B=b
 SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 ```
+
+
+
+
+
+# 理论->代码
+
