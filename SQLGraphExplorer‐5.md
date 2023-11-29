@@ -29,9 +29,11 @@
 
 
 
-# 论文
+# 论文1
 
 **链接**：[Translating View Updates Using Inversion of Relational Algebra](https://www.researchgate.net/publication/2322329_Translating_View_Updates_Using_Inversion_of_Relational_Algebra)
+
+> 这篇论文提及了逆关系表达式的公式，以及相关概念
 
 ## 定义 1
 
@@ -130,7 +132,7 @@ P=[(t), C] 是一个一阶c-k元组，其中t在\mathcal{R}上定义   \\
 $$
 
 $$
-proj(P,\mathcal{R'})=[(t,\mathcal{R'}),C]   \\
+proj(P,\mathcal{R'})=[(t.\mathcal{R'}),C]   \\
 关系模式\mathcal{R'}满足\mathcal{R'}\subseteq \mathcal{R}
 $$
 
@@ -182,6 +184,12 @@ E'和E''是一个关系表达式,   \\
 \overline{\Gamma}=\{\overline{\Gamma_1},...,\overline{\Gamma_k}\}
 $$
 
+> 值得注意的是：
+>
+> - 论文的原文对于 $\overline{\Gamma}$ 的定义非常模糊，也没有给出具体求解的公式或算法。所以这块比较麻烦。。。
+>
+> - **sch(E)** 也是如此
+
 **例子**：
 
 ```plsql
@@ -210,6 +218,107 @@ $$
 SELECT A FROM R1 WHERE R1.A=a AND R1.B=b
 SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 ```
+
+
+
+# 论文2
+
+[Inverting relational expressions: a uniform and natural technique for various database problems](https://dl.acm.org/doi/10.1145/588058.588094)
+
+> 论文1的研究并不针对逆关系表达式，仅是用到了这个概念。于是顺着论文1的参考文献，我找到了论文2
+
+## 关系
+
+- 关系 r 是从一组属性(A)到某个域(D)的函数(元组)集合。为了简单，我们假设一个常见的(无限)域
+- 关系类型：指的是关系的属性集合$\alpha(r)$ 
+- 关系名：具有相关类型的符号R
+- 关系实例：如果r的类型等于R的类型，则关系r是关系名R的实例
+- 关系操作符：projection, join, union, selection
+- 关系表达式：由<u>关系名</u>和<u>关系操作符</u>构成的格式良好的表达式
+- 关系表达式类型：该表达式的结果的属性集合$\alpha(f)$
+- 数据库模式：一系列关系名的集合{R1,R2,.. ..,Rn}
+
+## 表及其属性
+
+- 表：表是允许作为条目的变量和常量的关系
+- 变量V：是一个可数无限的符号集
+- X类型的表：指的是元组的任何有限集合
+- 赋值v：任何 V->D 的映射， 赋值能以标准的方式在<u>集合D</u>(对于D中的所有c，v(c)=c)和<u>元组和表的集合</u>上扩展
+- Rep(T)：是一个函数，该函数为表T分配如下一组关系 $\{s\ |\ \exist v,v(T)\sube s\}$
+- 表是“扩展”的关系，在文献[IL11](https://www.semanticscholar.org/paper/Incomplete-Information-in-Relational-Databases-Imielinski-Lipski/5d5df06316ee3b06797f4d739177bb133923663c)中引入，以表示不完整的信息。应该将表格视为表示关系集的一种手段
+
+表具有如下三个基本属性：
+
+### 逆关系表达式和表
+
+> 在文献[IL2](https://dl.acm.org/doi/pdf/10.1145/582353.582363)中，作者证明了一个用表格表示关系式逆的一般定理，这里给出了只有一个关系符号的表达式的特例
+
+
+
+# 论文3
+
+[Incomplete Information in Relational Databases](https://dl.acm.org/doi/pdf/10.1145/1634.1886)
+
+> 论文2中有一些没有提及的相关背景理论，其中很重要的一部分就是这篇文章(貌似引用还蛮多的?)，于是我读了该论文作为一个补充。
+
+## 基础定义
+
+> 关于关系数据模型的相关概念。
+
+- $\mathscr{U}$ ：一个固定的、有限的集合
+- A,B,C：一般指代$\mathscr{U}$的属性
+- X,Y,Z：一般指代属性集合。例如，属性集合{A,C}通常写做AC
+- D(A)：$A\in\mathscr{U}$，D(A)是A的属性域。我们通常假设$|D(A)|\ge2$。通常写做$D=\bigcup_{A\in\mathscr{U}}D(A)$
+- 常量：D中的元素通常被称为常量
+- a,b,c：D(A),D(B),D(C)的元素通常写做a,b,c
+- X上的元组：指的是一个映射t，$\forall A\in X, t(A)\in D(A)$
+- 元组：通常表示为与属性相关的值字符串
+- t[AC]：表示t对Y的限制
+    - 例子：假设t是一个X上的元组，t=abc,X={ABC},Y={AC},那么t[Y]=t[AC]=ac。
+
+- X上的关系：指X上的任何有限元组集
+- 类型：t是X上的元组，r是X上的关系。
+    - 元组类型：$\alpha(t)=X$
+    - 关系类型：$\alpha(r)=X$
+- 多重关系相关概念：
+    - 多重关系：$<r_1,r_2,...,r_n>$
+    - 多重关系的类型:$<X_1,X_2,...,X_n>$，($r_i$是$X_i$上的关系)。
+    - 对于两个具有相同类型的多重关系 $\pmb{r}=<r_1,...,r_n>$, $\pmb{s}=<s_1,...,s_n>$ 。如果 $\forall r_i\sube s_i,1\leq i\leq n$，那么$\pmb{r}\sube\pmb{s}$
+    - 所有多重关系的集合写做 $\mathscr{R}$ 
+    - $\mathscr{R}(X_1,...,X_n)=<X_1,...,X_n>$：表示所有多重关系的类型集合
+    - $\mathscr{R}(X)$：类型X的所有关系的集合
+- 对于一个多重关系集合$\mathscr{X}$，如果$\forall \pmb{r},\pmb{s}\in\mathscr{X},\alpha(\pmb{r})=\alpha(\pmb{s})$，那么我们成$\mathscr{X}$是齐次的。
+- 而所有的齐次多重关系组成的类，我们用$\mathscr{I}$表示，$\mathscr{I}$的元素一般用字母$\mathscr{X},\mathscr{Y},\mathscr{Z}$表示
+- 常见的关系运算符：
+    - **Projection**: $\pi_Y(r)=\{t[Y]:t\in r\}(Y\sube\alpha(r))$
+    - **Selection**：$\sigma_E(r)=\{t\in r:E(t)=true\}$
+        - E表示选择条件，它是一个表达式，其基本算子包括 $(A=a),(A=B)$,其中$A,B\in \mathscr{R},D(A)=D(B),a\in D(A)$
+    - **Union**：$r\cup s$，其中$\alpha(r)=\alpha(s)$
+    - **Join**：$r\bowtie s = \{t:\alpha(t)=X\cup Y\wedge t[X]\in r\wedge t[Y]\in s \}$，其中$X=\alpha(r),Y\in\alpha(s)$
+    - **Difference**：$r-s=r\backslash s$
+    - **Renaming**：$s^A_B(r)=\{s^A_B(t):t\in r\}$，其中$A\in\alpha(r),B\in\mathscr{U}\backslash\alpha(r),D(A)=D(B)$
+- $\Omega$-关系表达式：由关系名和关系运算符构建的格式良好的表达式。例如：$\sigma_{A=a}(R_1)\bowtie\pi_{AB}(R_2)$是一个$PS^+J$-关系表达式
+- 多关系$\Omega$-表达式：多个$\Omega$-关系表达式序列，$\pmb{f}=<f_1,...,f_k>$
+- **关系表达式的类型化**：假设与$\pmb{f}$相关联的是序列$<R_1,...,R_n>$，那么$\pmb{f}$的参数类型定义如下：
+    - $\alpha(\pmb{f})=<\alpha(R_1),...,\alpha(R_n)>$
+
+
+
+## 表示系统
+
+- 表示系统：一个三元组——$<\mathscr{T},Rep,\Omega>$
+    - $\mathscr{T}：$多表集合
+    - $Rep$：一个从<u>多表集合</u>到<u>齐次多重关系</u>的映射，$\mathscr{T}\rightarrow\mathscr{I}$
+    - $\Omega$：关系操作符的集合
+
+- 假设多重关系集合$\mathscr{X}\in\mathscr{I}$，$\pmb{f}$是一个$\Omega$-表达式，两者满足条件$\alpha(\pmb{f})=\alpha(\mathscr{X})$，于是我们有：
+    - $\pmb{f}(\mathscr{X})=\{\pmb{f}(\pmb{r}):\pmb{r}\in \mathscr{X}\}$
+    - 这样，任何$\Omega$-表达式$\pmb{f}$都能以自然方式被处理为映射$\pmb{f}:\mathscr{I}\rightarrow\mathscr{I}$
+    - 。。。。。。看晕了这块，先跳了
+- 给定一个多关系表达式$\pmb{f}$和一个多重关系集合$\mathscr{X}\in\mathscr{I}$，二者满足$\alpha(\pmb{f})=\alpha(\mathscr{X})$，我们可以定义 **$\mathscr{X}$中的f-信息**：
+    - $\mathscr{X}^{\pmb{f}}=\bigcap\pmb{f}(\mathscr{X})$
+
+
 
 
 
