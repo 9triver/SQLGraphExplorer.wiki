@@ -221,6 +221,10 @@ SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 
 
 
+
+
+
+
 # 论文2
 
 [Inverting relational expressions: a uniform and natural technique for various database problems](https://dl.acm.org/doi/10.1145/588058.588094)
@@ -252,6 +256,28 @@ SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 ### 逆关系表达式和表
 
 > 在文献[IL2](https://dl.acm.org/doi/pdf/10.1145/582353.582363)中，作者证明了一个用表格表示关系式逆的一般定理，这里给出了只有一个关系符号的表达式的特例
+>
+
+**定理1**：
+
+- f是一个PJ-expression，T是一个表格，那么存在一个表格U使得：
+    - $Rep(U)=f^{-1}(Rep(T))=\{s:f(s)\in Rep(T)\}$
+- 一般而言存在很多这样的表U，通过文献[IL2](https://dl.acm.org/doi/pdf/10.1145/582353.582363)中的算法，我们可以构造出$f^{-1}(T)$，即U
+- 文献[IL2](https://dl.acm.org/doi/pdf/10.1145/582353.582363)中提出的计算$f^{-1}(T)$的算法是一个类似于Tableau构造的递归过程：
+    1. 如果 $f=g\bowtie h$ ，则 $INVERSE(f)=INVERSE(g,\pi_{\alpha(g)}(T))\cup INVERSE(h,\pi_{\alpha(h)}(T))$
+    2. 如果 $f=\pi_Yg$ ，通过添加相关属性的新列来扩展T，即 $INVERSE(f)=INVERSE(g,Y')$
+
+## 关系表达式和表格
+
+> 关系$\Omega$-表达式集合可以在表集合上正确扩展，只要对于任意表格T和任意关系$\Omega$-表达式f，都有 $Rep(f(T))\equiv_{\Omega}f(Rep(T))$
+>
+> - $f(T)$：f的结果
+> - $f(Rep(T))=\{f(s):s\in Rep(T)\}$
+> - $x\equiv_\Omega y$：表示两个关系集合x,y是$\Omega$-等价的，即对于任意$\Omega$-关系表达式f，$\bigcap f(x)=\bigcap f(y)$
+
+
+
+
 
 
 
@@ -275,7 +301,6 @@ SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 - 元组：通常表示为与属性相关的值字符串
 - t[AC]：表示t对Y的限制
     - 例子：假设t是一个X上的元组，t=abc,X={ABC},Y={AC},那么t[Y]=t[AC]=ac。
-
 - X上的关系：指X上的任何有限元组集
 - 类型：t是X上的元组，r是X上的关系。
     - 元组类型：$\alpha(t)=X$
@@ -299,8 +324,10 @@ SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
     - **Renaming**：$s^A_B(r)=\{s^A_B(t):t\in r\}$，其中$A\in\alpha(r),B\in\mathscr{U}\backslash\alpha(r),D(A)=D(B)$
 - $\Omega$-关系表达式：由关系名和关系运算符构建的格式良好的表达式。例如：$\sigma_{A=a}(R_1)\bowtie\pi_{AB}(R_2)$是一个$PS^+J$-关系表达式
 - 多关系$\Omega$-表达式：多个$\Omega$-关系表达式序列，$\pmb{f}=<f_1,...,f_k>$
-- **关系表达式的类型化**：假设与$\pmb{f}$相关联的是序列$<R_1,...,R_n>$，那么$\pmb{f}$的参数类型定义如下：
-    - $\alpha(\pmb{f})=<\alpha(R_1),...,\alpha(R_n)>$
+- **关系表达式的类型化**：假设与$\pmb{f}$相关联的是序列$<R_1,...,R_n>$，那么：
+    - $\pmb{f}$的**参数类型**定义：$\alpha(\pmb{f})=<\alpha(R_1),...,\alpha(R_n)>$
+    - $\pmb{f}$的**结果类型**定义：$\beta(\pmb{f})=\alpha(\pmb{f}(\pmb{r}))$
+
 
 
 
@@ -317,12 +344,3 @@ SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
     - 。。。。。。看晕了这块，先跳了
 - 给定一个多关系表达式$\pmb{f}$和一个多重关系集合$\mathscr{X}\in\mathscr{I}$，二者满足$\alpha(\pmb{f})=\alpha(\mathscr{X})$，我们可以定义 **$\mathscr{X}$中的f-信息**：
     - $\mathscr{X}^{\pmb{f}}=\bigcap\pmb{f}(\mathscr{X})$
-
-
-
-
-
-
-
-# 理论->代码
-
