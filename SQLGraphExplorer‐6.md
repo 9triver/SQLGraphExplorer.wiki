@@ -10,9 +10,6 @@ t的逆像集Inv(t,E)=\{t_1,t_2,...,t_n\}满足下面两式   \\
 如果t_i\ne \epsilon,则\varepsilon(\{t_1\},...,\{t_{i-1}\},\{\},\{t_{i+1}\},...,\{t_n\})\ne\{t\}
 $$
 
-
-
-
 # 理论
 
 $E$ 是一个关系表达式，$\mathcal{P}$ 是一个一阶 c-k 元组集合。$\widetilde{E}(\mathcal{P})$ 表示 $\mathcal{P}$ 相对于 $E$ 的逆，其定义如下：
@@ -36,7 +33,6 @@ $$
 > 值得注意的是：
 >
 > - 论文的原文对于 $\overline{\Gamma}$ 的定义非常模糊，也没有给出具体求解的公式或算法。所以这块比较麻烦。。。
->
 > - **sch(E)** 也是如此
 
 **例子**：
@@ -68,16 +64,12 @@ SELECT A FROM R1 WHERE R1.A=a AND R1.B=b
 SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 ```
 
-
-
-
-
 # 代码
 
 ## 公式推导
 
 - 按上面的公式写了些代码
-- 但是上面的公式缺少 rename ，无法覆盖sql全部情况
+- 但是上面的公式缺少 rename ，无法覆盖 sql 全部情况
 
 ## 整体思路
 
@@ -91,10 +83,14 @@ SELECT C FROM R2 WHERE R2.B=b AND R2.C=c
 
 ## 底层绘图
 
-![image-20231204111327810](images/image-20231204111327810.png)
+![ant-design](images/ant-design.png)
 
-问题：
+### 问题：
 
-- 不会react，不知道如何从后端获取json数据并赋值给变量，导致现在只能复制粘贴到前端源代码中。
-- 我选择的是Ant Design Chart中的来源去向图，但是该图不支持二维表格。
+- 不会 react，不知道如何从后端获取 json 数据并赋值给变量，导致现在只能复制粘贴到前端源代码中。
+- 我选择的是 Ant Design Chart 中的来源去向图，但是该图不支持二维表格。
 - 并且不知道如何根据节点类型来修改背景颜色/形状，导致所有节点都长得一样。
+
+### 结果：
+
+![json-result](./images/json-result.jpg)
