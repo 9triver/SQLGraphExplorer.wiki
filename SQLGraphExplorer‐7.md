@@ -41,9 +41,15 @@ WHERE
   AND A2.A26 <> '0101';
 ```
 
+<div>
+
 $$
-E=\Pi\_{A11,A12,A13}(\sigma\_{selection1}(\sigma\_{selection2}(A1\bowtie B)))\cup\Pi\_{A21,A22,A23}(\sigma\_{selection3}(\sigma\_{selection4}(A2\bowtie B)))
+E=\Pi_{A11,A12,A13}(\sigma_{selection1}(\sigma_{selection2}(A1\bowtie B)))\cup\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))
 $$
+
+</div>
+
+
 
 ```plsql
 -- selection1=
