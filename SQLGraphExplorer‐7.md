@@ -94,7 +94,7 @@ $$
 & =\{[(gh,xm,gj,A14,A15,A16,B11),selection1 \wedge selection2],       \\
 & [(B01,B02,B03,B04),selection1 \wedge selection2],      \\
 & [(gh,xm,gj,A24,A25,A26,B21),selection3 \wedge selection4],         \\
-& [(B01,B02,B03,B04),selection3 \wedge selection4]\}
+& [(B01,B02,B03,B04),selection3 \wedge selection4]\}       \\
 \end{align}
 $$
 
