@@ -81,15 +81,7 @@ $$
 & E_2=\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))   \\
 \\
 
-& =\widetilde{E_5}([tuple_3,\top \wedge selection1])\diamond \widetilde{E_6}([tuple_4,\top \wedge selection3])   \\
-& E_5=\sigma_{selection2}(A1\bowtie B)    \\
-& E_6=\sigma_{selection4}(A2\bowtie B)  \\
-\\
-
-& =\widetilde{E_7}([tuple_3,\top \wedge selection1 \wedge selection2]) \diamond \widetilde{E_8}([tuple_4,\top \wedge selection3 \wedge condtion4])   \\
-& E_7=A1\bowtie B    \\
-& E_8=A2\bowtie B    \\
-\\
+& =\widetilde{E_5}([tuple_3,\top \wedge selection1])\diamond \widetilde{E_6}([tuple_4,\top
 \end{align}
 $$
 
