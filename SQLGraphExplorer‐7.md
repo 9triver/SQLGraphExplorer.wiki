@@ -41,12 +41,11 @@ WHERE
   AND A2.A26 <> '0101';
 ```
 
+![image-20231208133530821](images/image-20231208133530821.png)
 
 $$
 E=\Pi_{A11,A12,A13}(\sigma_{selection1}(\sigma_{selection2}(A1\bowtie B)))\cup\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))
 $$
-
-![image-20231208133530821](images/image-20231208133530821.png)
 
 ```plsql
 -- selection1=
@@ -68,11 +67,13 @@ AND B.B02 <= '#{ETL_DT}'
 AND B.B03 > '#{ETL_DT}'
 ```
 
-> 假设执行结果是$\mathcal{P}=\{[(gh,xm,gj),\top]\}$ ，推导过程如下：
+> 假设执行结果是
+
+![image-20231208134310383](images/image-20231208134310383.png)
+
+> 推导过程如下：
 
 ![image-20231208133811034](images/image-20231208133811034.png)
-
-
 
 $$
 \begin{align}
