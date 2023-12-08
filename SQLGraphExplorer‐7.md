@@ -42,7 +42,7 @@ WHERE
 ```
 
 $$
-E=\Pi_{A11,A12,A13}(\sigma_{selection1}(\sigma_{selection2}(A1\bowtie B)))\cup\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))
+E=\Pi\_{A11,A12,A13}(\sigma\_{selection1}(\sigma\_{selection2}(A1\bowtie B)))\cup\Pi\_{A21,A22,A23}(\sigma\_{selection3}(\sigma\_{selection4}(A2\bowtie B)))
 $$
 
 ```plsql
@@ -108,50 +108,49 @@ $$
 & =\{[(gh,xm,gj,A14,A15,A16,B11),selection1 \wedge selection2],       \\
 & [(B01,B02,B03,B04),selection1 \wedge selection2],      \\
 & [(gh,xm,gj,A24,A25,A26,B21),selection3 \wedge selection4],         \\
-& [(B01,B02,B03,B04),selection3 \wedge selection4]\} 
+& [(B01,B02,B03,B04),selection3 \wedge selection4]\}
 \end{align}
 $$
 
 ```plsql
 -- A1
-SELECT 
+SELECT
   A11,
   A12,
-  A13 
+  A13
 FROM
   A1
 WHERE
   A1.A11 = gh
   AND A1.A12 = xm
   AND A1.A13 = gj
-  
+
   AND LENGTH(NVL(A1.A11,'')) > 0
   AND A1.A14 <= '#{ETL_DT}'
   AND A1.A15 > '#{ETL_DT}'
-  
+
   AND A1.B11 = B.B01
   AND B.B02 <= '#{ETL_DT}'
   AND B.B03 > '#{ETL_DT}'
 
 -- A2
-SELECT 
+SELECT
   A21,
   A22,
-  A23 
+  A23
 FROM
   A2
 WHERE
   A2.A21 = gh
   AND A2.A22 = xm
   AND A2.A23 = gj
-  
+
   AND LENGTH(NVL(A2.A21,'')) > 0
   AND A2.A24 <= '#{ETL_DT}'
   AND A2.A25 > '#{ETL_DT}'
   AND A2.A26 <> '0101';
-  
+
   AND A2.B21 = B.B01
   AND B.B02 <= '#{ETL_DT}'
   AND B.B03 > '#{ETL_DT}'
 ```
-
