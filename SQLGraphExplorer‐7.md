@@ -49,8 +49,6 @@ $$
 
 </div>
 
-
-
 ```plsql
 -- selection1=
 LENGTH(NVL(A1.A11,'')) > 0
@@ -72,6 +70,8 @@ AND B.B03 > '#{ETL_DT}'
 ```
 
 > 假设执行结果是$\mathcal{P}=\{[(gh,xm,gj),\top]\}$ ，推导过程如下：
+
+<div>
 
 $$
 \begin{align}
@@ -117,6 +117,8 @@ $$
 & [(B01,B02,B03,B04),selection3 \wedge selection4]\}
 \end{align}
 $$
+
+</div>
 
 ```plsql
 -- A1
