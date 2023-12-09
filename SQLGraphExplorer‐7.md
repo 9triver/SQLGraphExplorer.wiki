@@ -1,11 +1,24 @@
 # 理论的完善
 
-> 论文中给出的公式包括如下关系代数运算符： $\sigma$ , $\Pi$ , $\bowtie$ , $\cup$ , $\cap$
->
-> 还缺少：$\rho$(rename), $-$(difference,但论文中明确说了该运算符无法逆运算)
+> 论文中给出的公式包括如下关系代数运算符： 
 
-## $\rho$ : rename
+![](images/7-operation.jpg)
+$$
+\sigma , \Pi , \bowtie , \cup , \cap
+$$
 
+> 还缺少：
+
+![](images/7-operation2.jpg)
+$$
+\rho(rename), \\
+-(difference),但论文中明确说了该运算符无法逆运算
+$$
+
+
+## ρ : rename
+
+![](images/7-rename_inverse.jpg)
 $$
 \widetilde{E}(\mathcal{P})=\widetilde{E'}(Remap(\mathcal{P},X,sch(E')))\\
 E=\rho_X(E'),\\
@@ -30,18 +43,21 @@ A.A2 AS C2
 FROM A
 ```
 
+![](images/7-expression1.jpg)
 $$
 E=\rho_{(C1,C2)}(\Pi_{A1,A2}(A))
 $$
 
 > 假设结果为
 
+![](images/7-result_tuple1.jpg)
 $$
 \mathcal{P}=\{[(c1,c2),\top]\}
 $$
 
 > 推导过程：
 
+![](images/7-test-case-0.jpg)
 $$
 \begin{align}
 & \widetilde{E}(\mathcal{P})    \\
