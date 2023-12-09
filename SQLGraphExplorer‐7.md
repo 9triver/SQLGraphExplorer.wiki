@@ -1,3 +1,68 @@
+# 理论的完善
+
+> 论文中给出的公式包括如下关系代数运算符： $\sigma$ , $\Pi$ , $\bowtie$ , $\cup$ , $\cap$
+>
+> 还缺少：$\rho$(rename), $-$(difference,但论文中明确说了该运算符无法逆运算)
+
+## $\rho$ : rename
+
+$$
+\widetilde{E}(\mathcal{P})=\widetilde{E'}(Remap(\mathcal{P},X,sch(E')))\\
+E=\rho_X(E'),\\
+\mathcal{P}=\{p_1,p_2,...\}, \\
+p_i=[N,C]=[(t),C]=[(t_1,t_2,...,t_m),C]
+$$
+
+$$
+X=\{dst_1,dst_2,...,dst_n\}\\
+sch(E')=\{src_1,src_2,...,src_n\}\\
+Remap(\mathcal{P},X,sch(E'))=\{remap(p,X,sch(E'))|p\in\mathcal{P}\}\\
+remap(p,X,sch(E'))=[(t_i.src_i),C]
+$$
+
+> **example**:
+
+```plsql
+-- sch(A)=A1,A2,A3, sch(C)=C1,C2
+SELECT 
+A.A1 AS C1, 
+A.A2 AS C2 
+FROM A
+```
+
+$$
+E=\rho_{(C1,C2)}(\Pi_{A1,A2}(A))
+$$
+
+> 假设结果为
+
+$$
+\mathcal{P}=\{[(c1,c2),\top]\}
+$$
+
+> 推导过程：
+
+$$
+\begin{align}
+& \widetilde{E}(\mathcal{P})    \\
+& =\widetilde{E_1}(Remap(\mathcal{P},X,sch(E_1)))  & E_1=\Pi_{A1,A2}(A)   \\
+& =\widetilde{E_1}([c1,c2],\top) &    \\
+& =\widetilde{A}(Ext(\mathcal{P},sch(A))) &   \\
+& =[(c1,c2,A3),\top]
+\end{align}
+$$
+
+```plsql
+-- 结果对应语句
+SELECT A1,A2,A3 FROM A WHERE A1=c1, A2=c2
+```
+
+
+
+
+
+
+
 # Test-Case
 
 ## test-case-1
