@@ -77,6 +77,88 @@ SELECT A1,A2,A3 FROM A WHERE A1=c1, A2=c2
 
 
 
+## sum of product(sop)
+
+有三个目的：
+
+1. **简化布尔代数**：(B=b AND B=b) -> (B=b)
+2. **理论需要**：上次说的模糊之处，selection的运算需要将过滤条件标准化成sop
+3. **冗余过滤**：详见下一小节
+
+
+
+## 冗余问题
+
+> 由于多表选择的原因，反向选择的结果存在冗余的WHERE过滤条件，详见**test-case-1**的结果：
+
+```plsql
+-- A1
+SELECT
+  A11,
+  A12,
+  A13
+FROM
+  A1
+WHERE
+  A1.A11 = gh
+  AND A1.A12 = xm
+  AND A1.A13 = gj
+
+  AND LENGTH(NVL(A1.A11,'')) > 0
+  AND A1.A14 <= '#{ETL_DT}'
+  AND A1.A15 > '#{ETL_DT}'
+
+  AND A1.B11 = B.B01
+  AND B.B02 <= '#{ETL_DT}'
+  AND B.B03 > '#{ETL_DT}'
+```
+
+上面可见：明明是针对A1表的选择，在WHERE过滤条件中却出现了不相干的表B，不妨称其为冗余问题
+
+没有找到解决此问题的相关论文，但是有个“拍脑门”的明显的解决方法：直接将所有“存在无关表”的**最小布尔表达式**设置为TRUE：
+
+```plsql
+-- A1
+SELECT
+  A11,
+  A12,
+  A13
+FROM
+  A1
+WHERE
+  A1.A11 = gh
+  AND A1.A12 = xm
+  AND A1.A13 = gj
+
+  AND LENGTH(NVL(A1.A11,'')) > 0
+  AND A1.A14 <= '#{ETL_DT}'
+  AND A1.A15 > '#{ETL_DT}'
+
+  AND TRUE
+  AND TRUE
+  AND TRUE
+```
+
+然后使用上一小节的简化公式进行消除即可：
+
+```plsql
+-- A1
+SELECT
+  A11,
+  A12,
+  A13
+FROM
+  A1
+WHERE
+  A1.A11 = gh
+  AND A1.A12 = xm
+  AND A1.A13 = gj
+
+  AND LENGTH(NVL(A1.A11,'')) > 0
+  AND A1.A14 <= '#{ETL_DT}'
+  AND A1.A15 > '#{ETL_DT}'
+```
+
 
 
 # Test-Case
