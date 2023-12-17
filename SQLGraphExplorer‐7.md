@@ -238,7 +238,7 @@ AND B.B03 > '#{ETL_DT}'
 
 ![image-20231208133811034](images/image-20231208133811034.png)
 
-$$
+```math
 \begin{align}
 & \widetilde{E}(\mathcal{P})    \\
 & =\widetilde{E_1}(\mathcal{P})\diamond \widetilde{E_2}(\mathcal{P})       \\
@@ -271,8 +271,7 @@ $$
 & [(gh,xm,gj,A24,A25,A26,B21),selection3 \wedge selection4],         \\
 & [(B01,B02,B03,B04),selection3 \wedge selection4]\}       \\
 \end{align}
-$$
-
+```
 
 ```sql
 -- A1
