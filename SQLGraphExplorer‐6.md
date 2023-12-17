@@ -2,19 +2,19 @@
 
 逆像集合的定义如下:
 
-$$
+```math
 E(R_1,R_2,...,R_n)是一个关系表达式   \\
 t是在sch(E)上的一个元组   \\
 t的逆像集Inv(t,E)=\{t_1,t_2,...,t_n\}满足下面两式   \\
 \varepsilon(\{t_1\},\{t_2\},...,\{t_n\})=\{t\}   \\
 如果t_i\ne \epsilon,则\varepsilon(\{t_1\},...,\{t_{i-1}\},\{\},\{t_{i+1}\},...,\{t_n\})\ne\{t\}
-$$
+```
 
 # 理论
 
 $E$ 是一个关系表达式，$\mathcal{P}$ 是一个一阶 c-k 元组集合。$\widetilde{E}(\mathcal{P})$ 表示 $\mathcal{P}$ 相对于 $E$ 的逆，其定义如下：
 
-$$
+```math
 \widetilde{E}(\mathcal{P})=
 \begin{cases}
 \widetilde{E}(\mathcal{P})=\mathcal{P}, & E=R   \\
@@ -28,7 +28,7 @@ R是关系符号,   \\
 E'和E''是一个关系表达式,   \\
 \Gamma=\Gamma_1\vee\Gamma_2\vee...\vee\Gamma_k,   \\
 \overline{\Gamma}=\{\overline{\Gamma_1},...,\overline{\Gamma_k}\}
-$$
+```
 
 > 值得注意的是：
 >
@@ -44,7 +44,7 @@ SELECT A,C FORM R1 JOIN R2 WHERE B=b
 
 > $E=\Pi_{AC}(\sigma_{B=b}(R1\bowtie R2))$, 假设执行的结果是$\mathcal{P}=\{[(ac),\top]\}$ ，推导过程如下
 
-$$
+```math
 \begin{align}
 & \widetilde{E}(\mathcal{P})   \\
 & =\widetilde{E'}(Ext(\mathcal{P},sch(E'))) & E'=\sigma_{B=b}(R1\bowtie R2)   \\
@@ -56,7 +56,7 @@ $$
 & =\widetilde{R1}([(ax_B), x_B=b])\odot\widetilde{R2}([(x_Bc),x_B=b])   \\
 & =[(ax_B,x_Bc),x_B=b]
 \end{align}
-$$
+```
 
 ```plsql
 -- 假设目标表为R3,sch(R3)=AC,输入tuple(行)为ac

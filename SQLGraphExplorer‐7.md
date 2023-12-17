@@ -2,15 +2,11 @@
 
 > 论文中给出的公式包括如下关系代数运算符：
 
-![7-operation](images/7-operation.jpg)
-
 ```math
 \sigma , \Pi , \bowtie , \cup , \cap
 ```
 
 > 还缺少：
-
-![7-operation2](images/7-operation2.jpg)
 
 ```math
 \rho(rename), \\
@@ -18,8 +14,6 @@
 ```
 
 ## ρ : rename
-
-![7-rename_inverse](images/7-rename_inverse.jpg)
 
 ```math
 \widetilde{E}(\mathcal{P})=\widetilde{E'}(Remap(\mathcal{P},X,sch(E')))\\
@@ -45,23 +39,17 @@ A.A2 AS C2
 FROM A
 ```
 
-![7-expression1](images/7-expression1.jpg)
-
 ```math
 E=\rho_{(C1,C2)}(\Pi_{A1,A2}(A))
 ```
 
 > 假设结果为
 
-![7-result_tuple1](images/7-result_tuple1.jpg)
-
 ```math
 \mathcal{P}=\{[(c1,c2),\top]\}
 ```
 
 > 推导过程：
-
-![7-test-case-0](images/7-test-case-0.jpg)
 
 ```math
 \begin{align}
@@ -201,8 +189,6 @@ WHERE
   AND A2.A26 <> '0101';
 ```
 
-![image-20231208133530821](images/image-20231208133530821.png)
-
 ```math
 E=\Pi_{A11,A12,A13}(\sigma_{selection1}(\sigma_{selection2}(A1\bowtie B)))\cup\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))
 ```
@@ -232,8 +218,6 @@ AND B.B03 > '#{ETL_DT}'
 ![image-20231208134310383](images/image-20231208134310383.png)
 
 > 推导过程如下：
-
-![image-20231208133811034](images/image-20231208133811034.png)
 
 ```math
 \begin{align}
