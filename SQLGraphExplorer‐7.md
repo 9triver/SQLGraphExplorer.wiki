@@ -1,64 +1,69 @@
 # 理论的完善
 
-> 论文中给出的公式包括如下关系代数运算符： 
+> 论文中给出的公式包括如下关系代数运算符：
 
 ![7-operation](images/7-operation.jpg)
-$$
+
+```math
 \sigma , \Pi , \bowtie , \cup , \cap
-$$
+```
 
 > 还缺少：
 
 ![7-operation2](images/7-operation2.jpg)
-$$
+
+```math
 \rho(rename), \\
 -(difference),但论文中明确说了该运算符无法逆运算
-$$
-
+```
 
 ## ρ : rename
 
 ![7-rename_inverse](images/7-rename_inverse.jpg)
-$$
+
+```math
 \widetilde{E}(\mathcal{P})=\widetilde{E'}(Remap(\mathcal{P},X,sch(E')))\\
 E=\rho_X(E'),\\
 \mathcal{P}=\{p_1,p_2,...\}, \\
 p_i=[N,C]=[(t),C]=[(t_1,t_2,...,t_m),C]
-$$
+```
 
-$$
+```math
 X=\{dst_1,dst_2,...,dst_n\}\\
 sch(E')=\{src_1,src_2,...,src_n\}\\
 Remap(\mathcal{P},X,sch(E'))=\{remap(p,X,sch(E'))|p\in\mathcal{P}\}\\
 remap(p,X,sch(E'))=[(t_i.src_i),C]
-$$
+```
 
 > **example**:
 
 ```plsql
 -- sch(A)=A1,A2,A3, sch(C)=C1,C2
-SELECT 
-A.A1 AS C1, 
-A.A2 AS C2 
+SELECT
+A.A1 AS C1,
+A.A2 AS C2
 FROM A
 ```
 
 ![7-expression1](images/7-expression1.jpg)
-$$
+
+```math
 E=\rho_{(C1,C2)}(\Pi_{A1,A2}(A))
-$$
+```
 
 > 假设结果为
 
 ![7-result_tuple1](images/7-result_tuple1.jpg)
-$$
+
+```math
 \mathcal{P}=\{[(c1,c2),\top]\}
-$$
+```
 
 > 推导过程：
 
 ![7-test-case-0](images/7-test-case-0.jpg)
-$$
+
+```math
 \begin{align}
 & \widetilde{E}(\mathcal{P})    \\
 & =\widetilde{E_1}(Remap(\mathcal{P},X,sch(E_1)))  & E_1=\Pi_{A1,A2}(A)   \\
@@ -66,30 +71,24 @@ $$
 & =\widetilde{A}(Ext(\mathcal{P},sch(A))) &   \\
 & =[(c1,c2,A3),\top]
 \end{align}
-$$
+```
 
 ```plsql
 -- 结果对应语句
 SELECT A1,A2,A3 FROM A WHERE A1=c1, A2=c2
 ```
 
-
-
-
-
 ## sum of product(sop)
 
 有三个目的：
 
 1. **简化布尔代数**：(B=b AND B=b) -> (B=b)
-2. **理论需要**：上次说的模糊之处，selection的运算需要将过滤条件标准化成sop
+2. **理论需要**：上次说的模糊之处，selection 的运算需要将过滤条件标准化成 sop
 3. **冗余过滤**：详见下一小节
-
-
 
 ## 冗余问题
 
-> 由于多表选择的原因，反向选择的结果存在冗余的WHERE过滤条件，详见**test-case-1**的结果：
+> 由于多表选择的原因，反向选择的结果存在冗余的 WHERE 过滤条件，详见**test-case-1**的结果：
 
 ```plsql
 -- A1
@@ -113,9 +112,9 @@ WHERE
   AND B.B03 > '#{ETL_DT}'
 ```
 
-上面可见：明明是针对A1表的选择，在WHERE过滤条件中却出现了不相干的表B，不妨称其为冗余问题
+上面可见：明明是针对 A1 表的选择，在 WHERE 过滤条件中却出现了不相干的表 B，不妨称其为冗余问题
 
-没有找到解决此问题的相关论文，但是有个“拍脑门”的明显的解决方法：直接将所有“存在无关表”的**最小布尔表达式**设置为TRUE：
+没有找到解决此问题的相关论文，但是有个“拍脑门”的明显的解决方法：直接将所有“存在无关表”的**最小布尔表达式**设置为 TRUE：
 
 ```plsql
 -- A1
@@ -158,8 +157,6 @@ WHERE
   AND A1.A14 <= '#{ETL_DT}'
   AND A1.A15 > '#{ETL_DT}'
 ```
-
-
 
 # Test-Case
 
@@ -206,9 +203,9 @@ WHERE
 
 ![image-20231208133530821](images/image-20231208133530821.png)
 
-$$
+```math
 E=\Pi_{A11,A12,A13}(\sigma_{selection1}(\sigma_{selection2}(A1\bowtie B)))\cup\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))
-$$
+```
 
 ```plsql
 -- selection1=
@@ -238,7 +235,7 @@ AND B.B03 > '#{ETL_DT}'
 
 ![image-20231208133811034](images/image-20231208133811034.png)
 
-$$
+```math
 \begin{align}
 & \widetilde{E}(\mathcal{P})    \\
 & =\widetilde{E_1}(\mathcal{P})\diamond \widetilde{E_2}(\mathcal{P})       \\
@@ -271,8 +268,7 @@ $$
 & [(gh,xm,gj,A24,A25,A26,B21),selection3 \wedge selection4],         \\
 & [(B01,B02,B03,B04),selection3 \wedge selection4]\}       \\
 \end{align}
-$$
-
+```
 
 ```plsql
 -- A1
