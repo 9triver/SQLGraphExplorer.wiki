@@ -35,7 +35,7 @@ $$
 
 > **example**:
 
-```plsql
+```sql
 -- sch(A)=A1,A2,A3, sch(C)=C1,C2
 SELECT 
 A.A1 AS C1, 
@@ -68,7 +68,7 @@ $$
 \end{align}
 $$
 
-```plsql
+```sql
 -- 结果对应语句
 SELECT A1,A2,A3 FROM A WHERE A1=c1, A2=c2
 ```
@@ -91,7 +91,7 @@ SELECT A1,A2,A3 FROM A WHERE A1=c1, A2=c2
 
 > 由于多表选择的原因，反向选择的结果存在冗余的WHERE过滤条件，详见**test-case-1**的结果：
 
-```plsql
+```sql
 -- A1
 SELECT
   A11,
@@ -117,7 +117,7 @@ WHERE
 
 没有找到解决此问题的相关论文，但是有个“拍脑门”的明显的解决方法：直接将所有“存在无关表”的**最小布尔表达式**设置为TRUE：
 
-```plsql
+```sql
 -- A1
 SELECT
   A11,
@@ -141,7 +141,7 @@ WHERE
 
 然后使用上一小节的简化公式进行消除即可：
 
-```plsql
+```sql
 -- A1
 SELECT
   A11,
@@ -165,7 +165,7 @@ WHERE
 
 ## test-case-1
 
-```plsql
+```sql
 -- sch(A1)=A11,A12,A13,A14,A15,A16,B11
 -- sch(A2)=A21,A22,A23,A24,A25,A26,B21
 -- sch(B)= B01,B02,B03,B04
@@ -210,7 +210,7 @@ $$
 E=\Pi_{A11,A12,A13}(\sigma_{selection1}(\sigma_{selection2}(A1\bowtie B)))\cup\Pi_{A21,A22,A23}(\sigma_{selection3}(\sigma_{selection4}(A2\bowtie B)))
 $$
 
-```plsql
+```sql
 -- selection1=
 LENGTH(NVL(A1.A11,'')) > 0
 AND A1.A14 <= '#{ETL_DT}'
@@ -274,7 +274,7 @@ $$
 $$
 
 
-```plsql
+```sql
 -- A1
 SELECT
   A11,
