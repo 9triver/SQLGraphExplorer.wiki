@@ -16,7 +16,7 @@
 
 # CKTuples -> RA
 
-
+暂未实现，目前是想实现一个RAGenerator
 
 
 
@@ -45,7 +45,7 @@
 
 ```python
 ra
-│  CustomErrorListener.java			    #ErrorListener
+│  CustomErrorListener.java		#ErrorListener
 │  RelationalAlgebraInterpreter.java	#RA -> Sql，是一个Wrapper，封装了相关方法
 │
 ├─adt	# DataBase的模拟
@@ -58,7 +58,7 @@ ra
 │      Table.java
 │
 └─grammar
-        PreprocessingEvalVisitor.java		#R将RA进行预处理
+        PreprocessingEvalVisitor.java		#将RA进行预处理
         RelationalAlgebra.g4			   #RA语法文件
         RelationalAlgebra.interp
         RelationalAlgebra.tokens
@@ -77,6 +77,8 @@ ra
 
 ## Example
 
+输入的Relational Algebra：
+
 ```ra
 PROJECT [Course, Section] (
 	Course *
@@ -86,6 +88,8 @@ PROJECT [Course, Section] (
 );
 ```
 
+执行转换的Java代码
+
 ```java
 String ra = "PROJECT [Course, Section] (Course * (PROJECT [InstructorID] (SELECT [name = \"Bailes\"] ((Instructor)))));";
 String sql = "SELECT Course, Section FROM Course NATURAL JOIN ((SELECT InstructorID FROM Instructor WHERE (name = 'Bailes'))) AS q1;";
@@ -93,6 +97,8 @@ String sql = "SELECT Course, Section FROM Course NATURAL JOIN ((SELECT Instructo
 RelationalAlgebraInterpreter interpreter = new RelationalAlgebraInterpreter(new Database("defaultDatabase"));
 Assert.assertEquals(sql, interpreter.translate(ra));
 ```
+
+得到的Sql结果：
 
 ```sql
 SELECT Course, Section FROM Course NATURAL JOIN ((SELECT InstructorID FROM Instructor WHERE (name = 'Bailes'))) AS q1;
