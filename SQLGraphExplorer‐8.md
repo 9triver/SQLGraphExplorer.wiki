@@ -14,17 +14,21 @@
 
 
 
-# CKTuples -> RA
+# CKTuples -> Sql
 
-暂未实现，目前是想实现一个RAGenerator
+## CKTuples -> RA
 
+> 简单地实现了一下，举个例子：
 
+- **CKTuples**: $[(ax_B,x_Bc),x_B=b]$
 
-# RA->Sql
+- **RA**: $\Pi_{A,B}(\sigma_{A=a\ AND\ B=b}(R1))$ ; $\Pi_{A,B}(\sigma_{B=b\ AND\ C=c}(R2))$
+
+## RA -> Sql
 
 > 之前给的RA，是用旧的antlr来写的？我想稍微改造一下，具体讲可以不用连接数据库，直接实现relational algebra -> sql，但没成功，于是我想找个相似工具，于是找到了这个：
 
-## [JITRAX](https://github.com/tteguayco/JITRAX)
+### [JITRAX](https://github.com/tteguayco/JITRAX)
 
 - JITRAX(Java Interpretation Tool for Relational Algebra Expressions, 关系代数表达式的Java解释工具)是一个用Java编写的关系代数的解释器，旨在改善那些开始学习关系数据库的学生的学习过程。
 
@@ -41,7 +45,7 @@
 
 
 
-## 修改后的简略介绍
+### 修改后的简略介绍
 
 ```python
 ra
@@ -75,7 +79,7 @@ ra
 
 
 
-## Example
+### Example
 
 输入的Relational Algebra：
 
@@ -102,5 +106,57 @@ Assert.assertEquals(sql, interpreter.translate(ra));
 
 ```sql
 SELECT Course, Section FROM Course NATURAL JOIN ((SELECT InstructorID FROM Instructor WHERE (name = 'Bailes'))) AS q1;
+```
+
+
+
+
+
+# Sql -> Expression
+
+> 在原来的框架中加入了Expression生成过程。
+
+
+
+
+
+
+
+# Test-Case
+
+> 目前跑通所有 **(Sql -> Expression -> inverse() -> CKTuples -> RA -> Sql)** 的Test-Case:
+
+## test-case-0
+
+**输入：**
+
+```sql
+create table R1 
+	A VARCHAR2(255),
+	B VARCHAR2(255)
+) tablespace USERS pctfree 10 initrans 1 maxtrans 255 storage (
+    initial 64K next 1M minextents 1 maxextents unlimited\n
+);
+create table R2
+	B VARCHAR2(255),
+	C VARCHAR2(255)
+) tablespace USERS pctfree 10 initrans 1 maxtrans 255 storage (
+    initial 64K next 1M minextents 1 maxextents unlimited\n
+);
+create table R3
+	A VARCHAR2(255),
+	C VARCHAR2(255)
+) tablespace USERS pctfree 10 initrans 1 maxtrans 255 storage (
+    initial 64K next 1M minextents 1 maxextents unlimited\n
+);
+
+SELECT A,C FROM R1 JOIN R2 WHERE B=b;
+```
+
+**输出：**
+
+```sql
+SELECT R1.A, R1.B FROM R1 WHERE (R1.A = R3.A) AND (B = b);
+SELECT R2.C, R2.B FROM R2 WHERE (R2.C = R3.C) AND (B = b);
 ```
 
