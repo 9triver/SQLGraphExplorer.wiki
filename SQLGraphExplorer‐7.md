@@ -158,7 +158,7 @@ WHERE
 SELECT
   A1.A11 AS GH, /*工号*/
   A1.A12 AS XM, /*姓名*/
-  A1.A13 AS GJ, /*国籍*/
+  A1.A13 AS GJ  /*国籍*/
 FROM
   A1 /*在职人员基本信息*/
   JOIN B /*机构基本情况*/
@@ -174,8 +174,8 @@ UNION ALL --从减员人员基本信息表中获取除了状态为'非正常在�
 
 SELECT
   A2.A21 AS GH, /*工号*/
-  A2.A22 AS XM,/*姓名*/
-  A2.A23 AS GJ, /*国籍*/
+  A2.A22 AS XM, /*姓名*/
+  A2.A23 AS GJ  /*国籍*/
 FROM
   A2
   JOIN B /*机构基本情况*/
