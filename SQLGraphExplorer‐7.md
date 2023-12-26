@@ -219,7 +219,7 @@ AND B.B03 > '#{ETL_DT}'
 
 > 推导过程如下：
 
-```math
+$$
 \begin{align}
 & \widetilde{E}(\mathcal{P})    \\
 & =\widetilde{E_1}(\mathcal{P})\diamond \widetilde{E_2}(\mathcal{P})       \\
@@ -252,7 +252,7 @@ AND B.B03 > '#{ETL_DT}'
 & [(gh,xm,gj,A24,A25,A26,B21),selection3 \wedge selection4],         \\
 & [(B01,B02,B03,B04),selection3 \wedge selection4]\}       \\
 \end{align}
-```
+$$
 
 ```plsql
 -- A1
