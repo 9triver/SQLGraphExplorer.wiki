@@ -17,7 +17,7 @@
 2. 如果$u=del(\tau,R)$是在关系 R 上的一个更新，那么$del(\tau,r)$的效果是：$r:=r-\tau$。即将$\tau$从关系$r$中删除。
 3. $T'=u_1',u_2',...,u_k'$是$T=u_1,u_2,...,u_k$的子-transaction，如果满足以下条件：
    - $u_i=upd(\tau_i,R_i),u_i'=upd(\tau_i',R_i')$
-   - $R_i'=R_i,\tau_i'\sube\tau_i$
+   - $R_i'=R_i,\tau_i'\subseteq\tau_i$
 4. $T_R$：读作$T$的 R-transaction，实际上就是对$T$的一系列更新进行过滤(只挑出关系 R 上的更新)
    - $T_R$是$T$的子-transaction
    - $T_R$包含了$T$中所有在$R$之上的更新(update)
@@ -40,9 +40,7 @@ E(R_1,...,R_n):关系表达式  \\
 2. 两个形式化定义：
 
    - 如果$\mathcal{U}(t,E)$是插入，那么$t\in \mathcal{E}(eff(T_{R_1},r_1),...,eff(T_{R_n},r_n))$
-
    - 如果$\mathcal{U}(t,E)$是删除，那么$t\notin \mathcal{E}(eff(T_{R_1},r_1),...,eff(T_{R_n},r_n))$
-
    - > 这表明每个试图更新的转化都是一个实现该更新的“最小”-transaction
 
 3. 对于$T$的每个子-transaction $T’$，上面的第 1 点不成立
@@ -57,7 +55,7 @@ E(R_1,...,R_n):关系表达式  \\
   - department relation —— **dept** : \<Ename, Dname\>
 
 - **View** : v
-- **insert view udpate** : $\mathcal{U}(<Maru,CS>,E)$ , 作用于视图 v 上
+- **insert view udpate** : $\mathcal{U}(<Mary,CS>,E)$ , 作用于视图 v 上
 - **Transaction** : $T=ins((\{<Mary,P>\},emp),(\{<Mary,CS>\},dept))$
 
 # Problem To Be Solved
@@ -139,6 +137,7 @@ T=del(<\tau_1,r_1>,...,<\tau_n,r_n>)是\mu(t,E)的一个转化 \Longleftrightarr
    - $T=del((\{ac\},r_1),(\{b'c\},r_2),(\{ac\},r3))$
 
 2. 选择 $(ab,bc,\epsilon)$ 中的第一个元组$ab$，并将其放入$\tau_1$。即$ab\in\tau_1$
+
    - $\tau_1=\{ab\}$ , $Inv_1=\{(ab,bc,\epsilon)\}$
      - $Inv(t,E)=\{(ab',b'c,\epsilon),(\epsilon,\epsilon,ac)\}$
    - $\tau_1=\{ab,ab'\}$ , $Inv_1=\{(ab,bc,\epsilon),(ab',b'c,\epsilon)\}$
