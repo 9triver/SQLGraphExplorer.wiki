@@ -195,3 +195,30 @@ $T=upd((\tau_1,R_1),...,(\tau_n,R_n))$的程度可定义为：
 如果$\mathcal{T}$是$\mathcal{U}(t,E)$的所有转化的集合，$I=(r_1,...,r_n)$，那么我们可以定义最小变化如下：
 
 if $\forall T\in\mathcal{T},\phi(T_0)\leq\phi(T)$, 那么$T_0$保证了在$I$上的最小变化(minimal change)
+
+#### Example 5.6
+
+- **relational expression**: $E=\Pi_{AC}(\sigma_{B\geq b}(R_1\bowtie R_2))$
+- $Inv(ac,E)=\{(ab,bc),(ab',b'c)\},dom_B=\{b',b\}$
+
+> 假设$r_1=\{ab\},r_2=\{\emptyset\}$
+
+1. $Ins(ac,E)$的两个转化为：
+    - $T_1=ins((ab,R_1),(bc,R_2))\Longrightarrow\phi(T_1)=|\{ab\}-r_1|+|\{bc\}-r_2|=1$
+    - $T_2=ins((ab',R_1),(b'c,R_2))\Longrightarrow\phi(T_2)=|\{ab'\}-r_1|+|\{b'c\}-r_2|=2$
+    - $\phi(T1)<\phi(T_2)\Longrightarrow T_1是关系实例I=(r_1,r_2)上的保障最小变化的转化$
+2. $Del(ac,E)$的四个转化为：
+    - $T_1=del((\{ab,ab'\},R_1),(\emptyset,R_2))\Longrightarrow\phi(T_1)=|\{ab,ab'\}\cap r_1|+|\emptyset \cap r_2|=1$
+    - $T_2=del((\{ab\},R_1),(\{b'c\},R_2))\Longrightarrow\phi(T_2)=|\{ab\}\cap r_1|+|\{b'c\} \cap r_2|=1$
+    - $T_3=del((\{ab'\},R_1),(\{bc\},R_2))\Longrightarrow\phi(T_3)=|\{ab'\}\cap r_1|+|\{bc\} \cap r_2|=0$
+    - $T_4=del((\emptyset,R_1),(\{bc,b'c\},R_2))\Longrightarrow\phi(T_4)=|\emptyset\cap r_1|+|\{bc,b'c\} \cap r_2|=0$
+    - $T_3和T_4$是关系实例$I=(r_1,r_2)$上的保障最小变化的转化
+
+#### Definition 5.5
+
+$\mathcal{U}(t,E)$是与关系实例$I=(r_1,...,r_n)$关联的弱确定性 **当且仅当** 对于$\mathcal{U}(t,E)$的所有可以保证最小变化的转化都相等
+
+
+
+## Performing View Updates: an Overview
+
