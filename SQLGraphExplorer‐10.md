@@ -21,7 +21,7 @@
 4. $T_R$：读作$T$的 R-transaction，实际上就是对$T$的一系列更新进行过滤(只挑出关系 R 上的更新)
    - $T_R$是$T$的子-transaction
    - $T_R$包含了$T$中所有在$R$之上的更新(update)
-   - $\forall R_i\neq R,u_i=upd(\tau_i,R_i)表示\tau_i=\empty$
+   - $\forall R_i\neq R,u_i=upd(\tau_i,R_i)表示\tau_i=\emptyset$
 5. $eff(T_R,r)$：表示$T_R$作用于$r$上所产生的效果
 6. 如果一个 transaction 只包含插入(或删除)更新，那么该 transaction 可被称作插入-transaction(或删除-transaction)
 
@@ -78,7 +78,7 @@ T=ins((t_1,R_1),...,(t_n,R_n))是\mu(t,E)的一个translation\Longleftrightarrow
 ### Definition 5.1
 
 ```math
-Inv_i=\{N\in Inv(t,E)\ |\ \tau_i\neq\empty,N_i\in\tau_i\}
+Inv_i=\{N\in Inv(t,E)\ |\ \tau_i\neq\emptyset,N_i\in\tau_i\}
 ```
 
 ### Proposition 5.2
@@ -135,7 +135,7 @@ T=del(<\tau_1,r_1>,...,<\tau_n,r_n>)是\mu(t,E)的一个转化 \Longleftrightarr
    - $\tau_3=\{ac\}$ , $Inv_3=\{(\epsilon,\epsilon,ac)\}$
      - $Inv(t,E)=\{(ab,bc,\epsilon)\}$
    - $\tau_1=\{ab\}$ , $Inv_3=\{(ab,bc,\epsilon)\}$
-     - $Inv(t,E)=\empty$
+     - $Inv(t,E)=\emptyset$
    - $T=del((\{ac\},r_1),(\{b'c\},r_2),(\{ac\},r3))$
 
 2. 选择 $(ab,bc,\epsilon)$ 中的第一个元组$ab$，并将其放入$\tau_1$。即$ab\in\tau_1$
@@ -144,8 +144,8 @@ T=del(<\tau_1,r_1>,...,<\tau_n,r_n>)是\mu(t,E)的一个转化 \Longleftrightarr
    - $\tau_1=\{ab,ab'\}$ , $Inv_1=\{(ab,bc,\epsilon),(ab',b'c,\epsilon)\}$
      - $Inv(t,E)=\{(\epsilon,\epsilon,ac)\}$
    - $\tau_3=\{ac\}$ , $Inv_3=\{(\epsilon,\epsilon,ac)\}$
-     - $Inv(t,E)=\empty$
-   - $T=del((\{ac,ab'\},r_1),(\empty,r_2),(\{ac\},r_3))$
+     - $Inv(t,E)=\emptyset$
+   - $T=del((\{ac,ab'\},r_1),(\emptyset,r_2),(\{ac\},r_3))$
 
 ## View Update Determinism
 
