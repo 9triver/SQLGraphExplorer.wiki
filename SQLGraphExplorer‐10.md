@@ -586,7 +586,7 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 - $left(F)$：$F$中左侧出现的所有属性的集合
 - $right(F)$：$F$中右侧出现的所有属性的集合
 - $names(F)=left(F)\cup right(F)$
-- $outputs(F)=\{A\in U\ |\ \exist X\subseteq U,A\in X且 F\models X\rightarrow A\}$
+- $outputs(F)=\{A\in U\ |\ \exists X\subseteq U,A\in X且 F\models X\rightarrow A\}$
   - 该函数以基本的方式返回出现在函数依赖右侧的所有属性的集合
   - $outputs(F)$是实际上受到关系中其他字段的约束的领域
 
@@ -620,8 +620,8 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 
 #### 叶和根
 
-- $leaves(F)=\{Y\ |\ \exist X,X\rightarrow Y\in F且Y\cap left(F)=\emptyset\}$
-- $roots(F)=\{X\ |\ \exist Y,X\rightarrow Y\in F且X\cap right(F)=\emptyset\}$
+- $leaves(F)=\{Y\ |\ \exists X,X\rightarrow Y\in F且Y\cap left(F)=\emptyset\}$
+- $roots(F)=\{X\ |\ \exists Y,X\rightarrow Y\in F且X\cap right(F)=\emptyset\}$
 
 
 
