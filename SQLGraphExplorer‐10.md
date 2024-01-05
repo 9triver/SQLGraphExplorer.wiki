@@ -354,6 +354,7 @@ $\mathcal{U}(t,E)$是与关系实例$I=(r_1,...,r_n)$关联的弱确定性 **当
   - 从左到右读取：作为 <u>视图定义</u> 
   - 从右到左读取：作为 <u>更新策略</u> 
 - 该语言的原语基于 <u>标准的关系运算符</u> 。
+- 整体而言，这篇文章展示了如何使用<u>具有函数依赖的模式</u>来描述基于传统关系原语的具有<u>完整、行为良好的镜头</u>的有用域。
 
 ## 引言
 
@@ -483,13 +484,17 @@ $a,b,c$
 
 如果$A\in dom(m)$，$m(A)$表示记录 m 中与属性 A 相关联的值
 
-#### $m[A\mapsto a]$
+#### extension:$m[A\mapsto a]$
 
-定义域为$dom(m)\cup A$，并添加从 A 到 a 的映射。类似于 extension
+定义域为$dom(m)\cup A$，并添加从 A 到 a 的映射。
 
-#### $m[X]$
+#### projection:$m[X]$
 
-定义域为$dom(m)\cap X$。类似于 projection
+定义域为$dom(m)\cap X$。
+
+#### rename:$m[B/A]$
+
+$m[B/A]=m[U-A][B\mapsto m(A)]$，将属性A重命名为B。
 
 ### 关系(relation)
 
@@ -516,6 +521,7 @@ $P,Q$，形式上简单地将谓词视为具有相同域的记录的集合
 
 - 如果$X\subseteq U,Y\subseteq U$，我们称函数依赖$X\rightarrow Y$在域$U$之上，写做$X\rightarrow Y:U$
 - 如果 $X \rightarrow Y$ 是 $U$ 上的函数依赖，$M$ 是 $U$ 上的关系。对于所有的 $m_1,m_2\in M$，如果$m_1[X] = m_2[X]$可以推导出$m_1[Y] = m_2[Y]$，那么我们说 $M$ 满足 $X \rightarrow Y$ ，写做 $M \models X \rightarrow Y$ 。
+- $M \models X \rightarrow Y\Longleftrightarrow \forall m_1,m_2\in M,\{m_1,m_2\}\models F$
 
 ### 函数依赖集合
 
@@ -574,7 +580,9 @@ $v$ 是良表现的镜头，写做$v\in \Sigma\Leftrightarrow\Delta$，如果它
 - **GETPUT**：$\forall I\in\Sigma,v\searrow(v\nearrow(I),I)=I$
 - **PUTGET**：$\forall (J,I)\in\Delta ×\Sigma,v\nearrow(v\searrow(J,I))=J$
 
-### Example：$v_\bowtie$
+> 我们使用以上两种定律来确保透镜的get和putback函数是彼此合适的逆。
+
+### Example：$v_\bowtie$，一个不令人满意的镜头
 
 $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定义如下：
 
@@ -599,9 +607,17 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 ### 在函数依赖上的函数
 
 - $left(F)$：$F$中左侧出现的所有属性的集合
+    - $left(F)=\bigcup_{X\rightarrow Y\in F}X$
+
 - $right(F)$：$F$中右侧出现的所有属性的集合
+    - $right(F)=\bigcup_{X\rightarrow Y\in F}Y$
+
 - $names(F)=left(F)\cup right(F)$
-- $outputs(F)=\{A\in U\ |\ \exists X\subseteq U,A\in X且 F\models X\rightarrow A\}$
+- $inputs(F)=\{A\in U\ |\ \exist M,a,M\models F且M[A\mapsto a]\not\models F\}$
+    - 该函数以基本的方式返回出现在函数依赖左侧的所有属性的集合
+    - 如果我们可以选择一个关系满足函数依赖F，可以通过给属性A的赋予一个常量，使得修改后的关系不满足函数依赖F
+
+- $outputs(F)=\{A\in U\ |\ \exists X\subseteq U,A\not\in X且 F\models X\rightarrow A\}$
   - 该函数以基本的方式返回出现在函数依赖右侧的所有属性的集合
   - $outputs(F)$是实际上受到关系中其他字段的约束的领域
 
@@ -612,7 +628,7 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 具有树形式的$F$表示具有特殊形状的函数依赖集合。其定义如下：
 
 - 存在一组成对不相交的属性集：$X_1,...,X_n$，如果$X\rightarrow Y\in F$，则有$X,Y\in \{X_1,...,X_n\}$
-- 这样$F$就可以表示为一个有向无环图(森林)
+- 且：$F$可以表示为一个有向无环图(森林)
 
 #### 一些结论
 
@@ -635,6 +651,12 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 
 - $leaves(F)=\{Y\ |\ \exists X,X\rightarrow Y\in F且Y\cap left(F)=\emptyset\}$
 - $roots(F)=\{X\ |\ \exists Y,X\rightarrow Y\in F且X\cap right(F)=\emptyset\}$
+
+#### $F\vdash_U X\rightarrow Y$
+
+使用以下推理规则来定义关系$F\vdash_UX\rightarrow Y$(读作$F在句法上满足X\rightarrow Y$)
+
+![](images/functional-dependency-rules.jpg)
 
 ### 集合和关系修订
 
