@@ -2,16 +2,10 @@
 
 - 视图更新问题源于这样一个事实：对数据库视图的修改可能不会唯一地对应于对底层数据库的修改；我们需要一种确定“更新策略”的方法，以指导 <u>视图更新如何反映在底层数据库中</u>。
 - 我们的方法是定义一个双向查询语言，其中的表达式有以下两种读取顺序：
-  - 从左到右读取：作为 <u>视图定义</u> 
-  - 从右到左读取：作为 <u>更新策略</u> 
+  - 从左到右读取：作为 <u>视图定义</u>
+  - 从右到左读取：作为 <u>更新策略</u>
 - 该语言的原语基于 <u>标准的关系运算符</u> 。
 - 整体而言，这篇文章展示了如何使用<u>具有函数依赖的模式</u>来描述基于传统关系原语的具有<u>完整、行为良好的镜头</u>的有用域。
-
-
-
-
-
-
 
 # 1 引言
 
@@ -71,7 +65,7 @@
 ##### join*dl \_Tracks*, _Albums_ as _Tracks1_
 
 - 第一个椭圆:将原始数据库状态中的两张表 Tracks 和 Albums join 起来，得到拥有表 Tracks1 的新数据库状态。
-- **join_dl** 操作本身就是一个完整的 <u>视图定义(view definition</u> ，而且它有自己的 <u>更新转化策略(update translation policy)</u>  。
+- **join_dl** 操作本身就是一个完整的 <u>视图定义(view definition</u> ，而且它有自己的 <u>更新转化策略(update translation policy)</u> 。
   - 注：dl(delete left)表示该策略从其左侧参数中删除行。
 
 ##### drop _Date_ determined by _(Track,unknown)_ from _Tracks1_ as _Tracks2_
@@ -109,10 +103,6 @@
 
 1. 我们的语言为数据库和视图合并了相当丰富的模式概念，包括示例中的功能依赖关系以及记录级谓词。
 2. 在谓词和功能依赖存在的情况下，我们的自然 lense 对许多基本关系操作的视图更新行为进行了详细的分析。
-
-
-
-
 
 # 2 背景
 
@@ -155,7 +145,7 @@ $a,b,c$
 
 ### rename:$m[B/A]$
 
-$m[B/A]=m[U-A][B\mapsto m(A)]$，将属性A重命名为B。
+$m[B/A]=m[U-A][B\mapsto m(A)]$，将属性 A 重命名为 B。
 
 ## 关系(relation)
 
@@ -209,12 +199,6 @@ $I,J$，数据库$I$是一个从 <u>关系名</u> 到 <u>关系</u> 的有限映
 - **数据库模式(database schema)**：$\Sigma,\Delta$，是关系名的集合
 - 如果$dom(I)=\Sigma$，我们称数据库$I$符合模式$\Sigma$，写做$I\models \Sigma$
 
-
-
-
-
-
-
 # 3 透镜(Lenses)
 
 Lenses 是下面两者之间的双向映射：
@@ -228,7 +212,7 @@ Lenses 是下面两者之间的双向映射：
 
 给定数据库模式$\Sigma,\Delta$，从$\Sigma$到$\Delta$的透镜(lens) $v$ 是一对函数，写做$v\in \Sigma\leftrightarrow\Delta$
 
-- $v\nearrow(读作v\ get)$：透镜的 get 分量对应于 <u>视图定义</u> 
+- $v\nearrow(读作v\ get)$：透镜的 get 分量对应于 <u>视图定义</u>
 
   - $v\nearrow\in\Sigma\rightarrow\Delta$
 
@@ -240,8 +224,6 @@ Lenses 是下面两者之间的双向映射：
 
 > 两者互为逆函数，并且由于视图可能会丢弃来自具体域的信息，因此通常有多种方法可以反转 get 函数。
 
-
-
 ## 3.2 Definition [Well-behaved lenses]
 
 $v$ 是良表现的镜头，写做$v\in \Sigma\Leftrightarrow\Delta$，如果它满足 GETPUT 律和 PUTGET 律：
@@ -249,7 +231,7 @@ $v$ 是良表现的镜头，写做$v\in \Sigma\Leftrightarrow\Delta$，如果它
 - **GETPUT**：$\forall I\in\Sigma,v\searrow(v\nearrow(I),I)=I$
 - **PUTGET**：$\forall (J,I)\in\Delta ×\Sigma,v\nearrow(v\searrow(J,I))=J$
 
-> 我们使用以上两种定律来确保透镜的get和putback函数是彼此合适的逆。
+> 我们使用以上两种定律来确保透镜的 get 和 putback 函数是彼此合适的逆。
 
 ### Example：$v_\bowtie$，一个不令人满意的镜头
 
@@ -271,32 +253,27 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 >
 > ![](images/PUTGET-example.jpg)
 
-
-
-
-
-
-
 # 4 记录修订(Record Revision)
 
 ## 4.1 在函数依赖上的函数
 
 - $left(F)$：$F$中左侧出现的所有属性的集合
-    - $left(F)=\bigcup_{X\rightarrow Y\in F}X$
+
+  - $left(F)=\bigcup_{X\rightarrow Y\in F}X$
 
 - $right(F)$：$F$中右侧出现的所有属性的集合
-    - $right(F)=\bigcup_{X\rightarrow Y\in F}Y$
+
+  - $right(F)=\bigcup_{X\rightarrow Y\in F}Y$
 
 - $names(F)=left(F)\cup right(F)$
 - $inputs(F)=\{A\in U\ |\ \exists M,a,M\models F且M[A\mapsto a]\not\models F\}$
-    - 该函数以基本的方式返回出现在函数依赖左侧的所有属性的集合
-    - 如果我们可以选择一个关系满足函数依赖F，可以通过给属性A的赋予一个常量，使得修改后的关系不满足函数依赖F
+
+  - 该函数以基本的方式返回出现在函数依赖左侧的所有属性的集合
+  - 如果我们可以选择一个关系满足函数依赖 F，可以通过给属性 A 的赋予一个常量，使得修改后的关系不满足函数依赖 F
 
 - $outputs(F)=\{A\in U\ |\ \exists X\subseteq U,A\not\in X且 F\models X\rightarrow A\}$
   - 该函数以基本的方式返回出现在函数依赖右侧的所有属性的集合
   - $outputs(F)$是实际上受到关系中其他字段的约束的领域
-
-
 
 ## 4.2 树形式
 
@@ -335,27 +312,21 @@ $v_\bowtie\in\{R,S\}\leftrightarrow\{T\}$，其 get 函数和 putback 函数定�
 
 ![](images/functional-dependency-rules.jpg)
 
-
-
-
-
 > 注：
 >
 > - 4.3：单个函数依赖，单个记录
 > - 4.4：函数依赖集合(树状)，单个记录
 > - 4.5：函数依赖集合，关系(记录集合)
 
-## 4.3 单依赖记录修订(*single-dependency record revision*)
+## 4.3 单依赖记录修订(_single-dependency record revision_)
 
 ### 左偏组合
 
 m 和 n 的右偏组合可表示为 m←+n，其结果先和 n 一致，剩余的部分再和 m 一致，形式化表述为：
 
 - 一个定义域为$dom(m)\cup dom(n)$的记录
-- 该记录在$dom(n)$上的部分与n相一致
-- 在$dom(m)-dom(n)$上的部分与m相一致
-
-
+- 该记录在$dom(n)$上的部分与 n 相一致
+- 在$dom(m)-dom(n)$上的部分与 m 相一致
 
 ### 单依赖记录修订
 
@@ -363,16 +334,15 @@ m 和 n 的右偏组合可表示为 m←+n，其结果先和 n 一致，剩余�
 
 - 该操作的输入：
 
-    - $m$：一个记录
+  - $m$：一个记录
 
-    - $X\rightarrow Y$：一个单函数依赖
+  - $X\rightarrow Y$：一个单函数依赖
 
-    - $N$：一个满足$X\rightarrow Y$的关系
-
+  - $N$：一个满足$X\rightarrow Y$的关系
 
 - 该操作的返回值：
 
-    - $m'$：修改后的记录，使得$\{m'\}\cup N$仍然满足$X\rightarrow Y$
+  - $m'$：修改后的记录，使得$\{m'\}\cup N$仍然满足$X\rightarrow Y$
 
 > 以下两个推理规则定义了所谓的数学关系：
 
@@ -381,10 +351,7 @@ m 和 n 的右偏组合可表示为 m←+n，其结果先和 n 一致，剩余�
 - **C-MATCH**：如果在关系$N$中，存在一个记录$n$，$m$和$n$在属性$X$上的值是一致的，那么我们需要将$m[Y]$重写(overwrite)为值$n[Y]$，使得修改后的$\{m'\}\cup N$仍满足函数依赖。
 - **C-NOMATCH**：或者在关系$N$中，$m[X]$的值是独一无二的，那么无需修改直接将$m$插入$N$，$\{m\}\cup N$仍满足函数依赖。
 
-
-
 > 相关引理如下：
->
 
 ### 4.3.1 引理：
 
@@ -395,7 +362,7 @@ $$
 ### 4.3.2 引理：存在定理
 
 $$
-m:U,N:U,X\rightarrow Y:U,N\models X\rightarrow Y\Longrightarrow \exist m',m \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m'
+m:U,N:U,X\rightarrow Y:U,N\models X\rightarrow Y\Longrightarrow \exists m',m \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m'
 $$
 
 ## 4.3.3 引理：唯一定理
@@ -437,7 +404,7 @@ $$
 ### 4.3.9 引理
 
 $$
-m_1 \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m'_1,m_2 \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m'_2,\exist n\in N,m_1[X]=m_2[X]=n[X] \Longrightarrow m'_1[Y]=m'_2[Y]
+m_1 \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m'_1,m_2 \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m'_2,\exists n\in N,m_1[X]=m_2[X]=n[X] \Longrightarrow m'_1[Y]=m'_2[Y]
 $$
 
 ### 4.3.10 引理
@@ -464,8 +431,6 @@ $$
 M,m\models X\rightarrow Y\Longrightarrow m \overset{X\rightarrow Y}{\underset{N}{\longrightarrow}}m
 $$
 
-
-
 ## 4.4 通用记录修订
 
 ### 确定性与树形式
@@ -475,8 +440,8 @@ $$
 - **relation**:$N=\{(a_1,b_2),(a_2,b_1)\}$
 - **functional dependency set**:$\{A\rightarrow B,B\rightarrow A\}$
 - 修订记录$(a_1,b_1)$有两种结果：
-    - $(a_1,b_2)$
-    - $(a_2,b_1)$
+  - $(a_1,b_2)$
+  - $(a_2,b_1)$
 
 幸运的是，如果函数依赖是树状的，那么修订操作的效果就很清楚了：我们应该将更新从根传播到叶。
 
@@ -485,8 +450,6 @@ $$
 形式上，通用修订操作是在以下推理规则下的最小闭包关系：
 
 ![](images/fc-step.jpg)
-
-
 
 > 相关引理如下：
 
@@ -520,7 +483,7 @@ $$
 m\overset{F}{\underset{L}{\Longrightarrow}}n,Z\cap outputs(F)=\emptyset\Longrightarrow m[Z]=n[Z]
 $$
 
-> 4.3.7的简单推导
+> 4.3.7 的简单推导
 
 ### 4.4.6 引理
 
@@ -576,10 +539,6 @@ $$
 M,m\models F,m\overset{F}{\underset{L}{\Longrightarrow}}m'\Longrightarrow m=m'
 $$
 
-
-
-
-
 ## 4.5 关系修订(Relation Revision)
 
 ### 定义
@@ -600,6 +559,12 @@ $F=\{A\rightarrow B,B\rightarrow C\}$
 
 ![](images/revision-3.jpg)
 
+### 关系合并操作(relational merge)
+
+$M\overset{\cup}{\leftarrow}_F N=(M\leftarrow_F L)\cup N$
+
+
+
 ### 4.5.1 引理：定义域不变定理
 
 $$
@@ -617,4 +582,54 @@ $$
 $$
 Z\cap outputs(F)=\emptyset\Longrightarrow (M\leftarrow_F L)[Z]\subseteq M[Z]
 $$
+
+### 4.5.4 引理
+
+$$
+M\subseteq P,P忽略outputs(F)\Longrightarrow M\leftarrow_F L\subseteq P
+$$
+
+### 4.5.5 引理
+
+$$
+M\models F\Longrightarrow M\leftarrow_F L\models F
+$$
+
+### 4.5.6 引理
+
+$$
+M:U,N:U,M\models F,L\models F,N\subseteq L\Longrightarrow (M\leftarrow_F L)\cup N\models F
+$$
+
+### 4.5.7 引理
+
+$$
+M:U,N:U,M\models F,N\models F\Longrightarrow M\overset{\cup}{\leftarrow}_F N\models F
+$$
+
+> 4.5.6的推论
+
+### 4.5.8 引理
+
+$$
+M\models F,M'\subseteq M\Longrightarrow M'\models F
+$$
+
+### 4.5.9 引理
+
+$$
+M\models F,N\models G,N\subseteq M,F是树状的\Longrightarrow M\overset{\cup}{\leftarrow}_F N=M
+$$
+
+
+
+
+
+
+
+# 5 关系镜头原语
+
+> 我们现在继续为可更新的关系视图描述我们的原始镜头。
+
+## 5.1 Selection
 
