@@ -1,3 +1,8 @@
+> 说明：该论文也有两个版本，版本1更为详细，我参考此版：
+>
+> 1. [https://www.cis.upenn.edu/~bcpierce/papers/dblenses-tr.pdf](https://www.cis.upenn.edu/~bcpierce/papers/dblenses-tr.pdf)
+> 2. [https://www.cis.upenn.edu/~bcpierce/papers/dblenses-pods.pdf](https://www.cis.upenn.edu/~bcpierce/papers/dblenses-pods.pdf)
+
 # 摘要
 
 - 视图更新问题源于这样一个事实：对数据库视图的修改可能不会唯一地对应于对底层数据库的修改；我们需要一种确定“更新策略”的方法，以指导 <u>视图更新如何反映在底层数据库中</u>。
@@ -561,7 +566,7 @@ $F=\{A\rightarrow B,B\rightarrow C\}$
 
 ### 关系合并操作(relational merge)
 
-$M\overset{\cup}{\leftarrow}_F N=(M\leftarrow_F L)\cup N$
+$M\overset{\cup}{\leftarrow}_F N=(M\leftarrow_F N)\cup N$
 
 
 
@@ -633,3 +638,267 @@ $$
 
 ## 5.1 Selection
 
+### 定义
+
+$$
+v=select\ from\ R\ where\ P\ as\ S
+$$
+
+### get & putback
+
+> 
+
+$$
+v\nearrow(I)=I\setminus_R=[S\mapsto P\cap I(R)] \\
+v\searrow(J,I)=J\setminus_S[R\mapsto M_1\setminus N_\#] \\
+M_1=(\neg P\cap I(R))\overset{\cup}{\leftarrow}_F J(S) \\
+N_\#=(P\cap M_1)\setminus J(S) \\
+F=fd(R)
+$$
+
+- **get**函数：从数据库实例$I$中提取关系$R$，根据谓词$P$选择，并将结果关系与名称$S$相关联
+
+- **putback**函数：
+    1. 形成表$R$的近似$M_1$：将下面两个记录集合进行关系合并
+        - 具体数据库中不满足谓词的记录
+        - 抽象数据库中的记录
+    2. $M_1$中会存在部分记录$N_\#$，如果将这些记录放入具体数据库中，将导致违反PUTGET，但是我们可以将这些记录安全地从具体数据库中删除
+
+### 定型规则
+
+> 下面的定型规则(typing rule)描绘了在怎样的域(*数据库模式*和*视图模式*)上，可以保证**select** 镜头是表现良好的。
+
+![](images/t-select.jpg)
+
+### 例子-1
+
+- $v$ = select from $R$ where $C=c_2$ as $S$
+- $sort(R)=(ABC,\top,\{A\rightarrow B\})$
+- $sort(S)=(ABC,C=c_2,\{A\rightarrow B\})$
+
+#### get方向
+
+> 将get-透镜应用于包含表$R$的数据库$I$
+
+![](images/get1.jpg)
+
+#### putback方向
+
+> 对表$S$进行一些修改并得到一个新的数据库$J'$。将putback-透镜应用于$J'$，得到更新后的具体数据库$I'$
+
+![](images/putback1.jpg)
+
+> - $R$中的第一行记录$(a_1,b_1,c_1)$被替换为记录$(a_1,b_2,c_1) $，以满足函数依赖$A \rightarrow B$，即使在抽象视图中该记录不可见
+> - $N_\#=\emptyset$
+
+### 例子-2
+
+- $v$ = select from $R$ where $B=b_2$ as $S$
+- $sort(R)=(ABC,\top,\{A\rightarrow B\})$
+- $sort(S)=(ABC,C=c_2,\{A\rightarrow B\})$
+
+#### get方向
+
+> 将get-透镜应用于包含表$R$的数据库$I$
+
+![](images/get2.jpg)
+
+#### putback方向
+
+> 将记录$(a_1,b_2,c_2)$插入表$S$中，得到一个新的数据库$J'$。将putback-透镜应用于$J'$，得到更新后的具体数据库$I'$
+
+##### $M_1$
+
+![](images/putback2-wrong.jpg)
+
+> - 这里发现不满足PUTGET律，这是由于$N_\#=\{(a_1,b_2,c_1)\}$，我们还未剔除不满足PUTGET律的这部分。
+> - 剔除后的正确结果如下：
+
+##### $M_1\setminus N_\#$
+
+![](images/putback2-correct.jpg)
+
+> 一般来说，从具体数据库中删除违反GETPUT和PUTGET的冲突值虽然有点违反直觉，但这是安全的。
+
+
+
+### 5.1.1 定理
+
+![](images/theorem-5-1-1.jpg)
+
+
+
+
+
+## 5.2 Simple Join
+
+> Join镜头有很多变体，它们共享相同的get组件，却有不同的更新策略
+
+### 定义
+
+我们给出以下镜头：
+$$
+join\underline{}dl\ R,S\ as\ T
+$$
+
+- get方向：实现了natural join
+- putback方向：可以对R和S添加记录，但只可以从R中删除记录(deleting from the left table)
+
+### get & putback
+
+$$
+v\nearrow(I)=I\setminus _{R,S}[T\mapsto I(R)\bowtie I(S)] \\
+v\searrow(J,I)=J\setminus _T[R\mapsto M][S\mapsto N] \\
+sort(R)=(U,P,F) \\
+sort(S)=(V,Q,G) \\
+M_0=I(R)\overset{\cup}{\leftarrow}_F J(T)[U] \\
+L=(M_0\bowtie N)\setminus J(T) \\
+M=M_0\setminus L[U] \\
+N=I(S)\overset{\cup}{\leftarrow}_G J(T)[V]
+$$
+
+- **get**函数：计算$R$和$S$的join后的结果
+- **putback**函数：
+    - $M_0和N$：将 <u>具体关系$R,S$</u> 与 <u>$J(T)$的projection</u> 进行合并。
+    - 但如果仅有这种合并:$v\searrow(J,I)=J\setminus _T[R\mapsto M_0][S\mapsto N]$，仍会出现不恰当的结果，于是针对关系$R$，我们添加了额外的补丁$L,M$
+    - $L$：将$M_0$和$N$执行get方向，并从结果中剔除视图中的记录
+    - $M$：从$M_0$中剔除$L$
+
+### 定型规则
+
+> 下面的定型规则(typing rule)描绘了在怎样的限制条件下，可以保证 **join_dl** 镜头是表现良好的。
+
+![](images/t-join_dl.jpg)
+
+### 例子
+
+![](images/simple-join-example.jpg)
+
+
+
+
+
+## 5.3 Parameterized Join
+
+> - parameterized join($join\underline{}template$) 有两个参数：
+>     - $\overset{\cup ?}{\leftarrow}操作$：该操作被用于putback方向中，使用一个抽象关系和一组函数依赖来更新具体关系中的记录。
+>     - $\phi(U,P,F)$：在定型规则中使用该伴随布尔函数，来检查$join\underline{}template$的是否满足相应约束，从而使镜头表现良好。
+> - simple join 是 parameterized join 的一个特例:
+>     - $\overset{\cup ?}{\leftarrow}=\overset{\cup}{\leftarrow}$
+>     - $\phi(U,P,F)=(P忽略outputs(F))且(F是树状的)$
+
+### 定义
+
+$$
+join\underline{}template_{\overset{\cup ?}{\leftarrow},\phi}\ (R,P_d)\ (S,Q_d)\ as\ T
+$$
+
+> - $R,S$：被join的关系
+> - $T$：join的结果
+> - $P_d,Q_d$：用于控制“歧义删除”处理的谓词
+
+### 一些限制
+
+> 显然我们不能用一个随意的更新操作来实例化 $\overset{\cup ?}{\leftarrow}$，我们需要施加一些限制
+
+我们说 $\overset{\cup ?}{\leftarrow}$ 和 $\phi$ 在$U$上是适合的，如果$\forall M:U,N:U,F:U,P:U(M\models F,N\models F,\phi(U,P,F)$，我们有：
+
+1. $N\subseteq M\overset{\cup ?}{\leftarrow}_F N$
+2. $N\subseteq M\Longrightarrow M\overset{\cup ?}{\leftarrow}_F N = M$
+3. $M\overset{\cup ?}{\leftarrow}_F N:U$
+4. $M\subseteq P\wedge N\subseteq P\Longrightarrow M\overset{\cup ?}{\leftarrow}_F N\subseteq P$
+5. $M\overset{\cup ?}{\leftarrow}_F N\models F$
+
+### get & putback
+
+$$
+v\nearrow (I)=I\setminus _{R,S}[T\mapsto I(R)\bowtie I(S)] \\
+v\searrow (J,I)=J\setminus _T[R\mapsto M][S\mapsto N] \\
+sort(R)=(U,P,E) \\
+sort(S)=(V,Q,G) \\
+M_0=I(R)\overset{\cup ?}{\leftarrow}_F J(T)[U] \\
+N_0=I(S)\overset{\cup ?}{\leftarrow}_G J(T)[V] \\
+L=M_0\bowtie N_0\setminus J(T) \\
+L_l=L\bowtie (J(T)[U\cap V]) \\
+L_a=L\setminus L_l \\
+M=(M_0\setminus (L_a\cap P_d)[U])\setminus L_l[U] \\
+N=N_0\setminus (L_a\cap Q_d)[V]
+$$
+
+- **get**函数：和join\_dl一致
+- **putback**函数：join\_template允许两边删除
+    - $P_d和Q_d$：为模棱两可的删除指定一个策略
+    - $L_l和L_a$：$L$的一个划分
+        - $L_l$：表示必须从左表$M_0$中取出的删除
+        - $L_a$：表示模棱两可的情况
+
+### 定型规则
+
+> 下面的定型规则(typing rule)描绘了在怎样的限制条件下，可以保证 **join_template** 镜头是表现良好的。
+
+![](images/t-join_template.jpg)
+
+### 例子
+
+![](images/join_template-example0.jpg)
+
+---
+
+![](images/join_template-example1.jpg)
+
+### 5.3.1 定理
+
+![](images/theorem-5-3-1.jpg)
+
+
+
+
+
+## 5.4 Derived Join
+
+> - 使用template_join，我们可以定义各种具有不同更新策略的具体join透镜及其对可以应用的情况的不同限制。
+> - 我们首先介绍一些使用关系合并的更新操作，然后引入一个更简单的更新操作，称为**squash**，它产生更严苛的更新策略，但可用于更广泛的情况。
+
+
+
+
+
+## 5.5 Projection
+
+> 我们不定义一般的projection透镜，而是考虑一个更基本的drop透镜，它将单个列扔掉。
+>
+> - 这种简化很有用，因为这可以确保安全地重建缺失列中的值。
+> - 在一般的projection有意义的情况下，可以通过按顺序组合几个drop来实现相同的效果。
+
+### 定义
+
+$$
+v=drop\ A\ determined\ by\ (X,a)\ from\ R\ as\ S
+$$
+
+### get & putback
+
+$$
+v\nearrow (I)=I\setminus _R[S\mapsto I(R)[U-A]] \\
+v\searrow (J,I)=J\setminus _S[R\mapsto M\leftarrow_{X\rightarrow A} I(R)] \\
+M=(I(R)\bowtie J(S))\cup (N_+\bowtie \{\{A=a\}\}) \\
+N_+=J(S)\setminus I(R)[U-A] \\
+U=dom(R)
+$$
+
+- **get**函数：
+- **putback**函数：
+
+### 定型规则
+
+> 下面的定型规则(typing rule)描绘了在怎样的限制条件下，可以保证 **drop** 镜头是表现良好的。
+
+![](images/t-drop.jpg)
+
+### 例子
+
+
+
+### 5.5.1 定理
+
+![](images/theorem-5-5-1.jpg)
