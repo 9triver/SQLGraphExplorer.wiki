@@ -89,6 +89,24 @@ v，是如下表达式 E 的视图：
     |  a  |  c  |
     | a’  | c’  |
 
+### Insert View Update
+
+> $Ins(a,c,E)$
+
+- **Inverse Image**：
+
+    - 论文中的结果是在线的(与数据库状态相关)：$Inv(ac,E)=\{(ab,bc,\epsilon),(ab',b'c,\epsilon),(\epsilon,\epsilon,ac)\}$
+
+    - 实际上的结果是离线的(与数据库状态无关)：$Inv(ac,E)=\{([aB,B\geq b],[Bc,B\geq b],\epsilon),(\epsilon,\epsilon,[ac,\top])\}$
+
+- 不满足 Insert 的强确定性，$|Inv|=2$
+- **Translation**：算法得到其中一种：
+    - $T=ins((\{[aB,B\geq b]\},r_1),([Bc,B\geq b],r_2),(\emptyset,r_3))$
+    - 但这不是最小变化，和论文中期望的不符
+    - 并且和Delete相比，Insert还存在一个问题就是B的值无法确定
+
+
+
 ### Delete View Update
 
 > $Del(ac,E)$
