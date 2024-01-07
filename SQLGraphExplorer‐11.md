@@ -37,7 +37,8 @@ v，是如下表达式 E 的视图：
 
 ### Delete View Update
 
-\rangle $Del(\langle John,M\rangle,E)$
+> $Del(\langle John,M\rangle,E)$
+>
 
 - **Inverse Image**:
 
